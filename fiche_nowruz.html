@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>נורוז – ליל הסדר · Fiche Pédagogique B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- Apple PWA meta -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="נורוז B2">
+<meta name="theme-color" content="#8b3a0f">
+
+<style>
+:root {
+  --parch: #f5ecd7;
+  --parch2: #ede0c4;
+  --parch3: #e2d2b0;
+  --ink: #2c1f0e;
+  --ink2: #4a3420;
+  --accent: #8b3a0f;
+  --accent2: #5a6e2c;
+  --gold: #c9960c;
+  --highlight: #ffe066;
+  --shadow: rgba(44,31,14,0.18);
+  --nav-w: 210px;
+  --verb-bg: #dce8f0;
+  --noun-bg: #e8f0dc;
+  --adj-bg:  #f0e8dc;
+  --link-bg: #e8dcf0;
+  --slang-bg:#f0dcdc;
+  --expr-bg: #dcf0ec;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background:#c9b89a;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0,rgba(0,0,0,.03) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0,rgba(0,0,0,.03) 1px,transparent 1px,transparent 60px);
+  font-family:'Noto Serif Hebrew',serif;
+  color:var(--ink);
+  min-height:100vh;
+  padding:1.5rem .5rem 4rem;
+}
+
+.shell{max-width:1060px;margin:0 auto;display:flex;gap:0;align-items:flex-start;position:relative;}
+
+/* ── NAV ── */
+nav{width:var(--nav-w);flex-shrink:0;background:var(--parch2);border-radius:6px 0 0 6px;border:1.5px solid var(--parch3);border-right:none;position:sticky;top:1.5rem;box-shadow:-3px 4px 18px var(--shadow);overflow:hidden;direction:rtl;}
+.nav-title{background:var(--accent);color:#fff;font-family:'Crimson Pro',serif;font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.6rem 1rem;text-align:center;direction:ltr;}
+nav a{display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;font-family:'Crimson Pro',serif;font-size:.88rem;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--parch3);transition:background .15s,color .15s;direction:ltr;}
+nav a:hover,nav a.active{background:var(--accent);color:#fff;}
+nav a .nav-ico{font-size:1rem;width:1.2rem;text-align:center;}
+
+/* ── PAGE ── */
+.page{flex:1;background:var(--parch);border-radius:0 6px 6px 0;box-shadow:4px 4px 30px var(--shadow);overflow:hidden;position:relative;min-width:0;}
+.page::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* ── HEADER ── */
+.header{background:var(--parch2);border-bottom:3px double var(--accent);padding:1.8rem 2rem 1.3rem;text-align:center;position:relative;z-index:1;}
+.header-ornament{color:var(--gold);font-size:1.2rem;letter-spacing:8px;display:block;margin-bottom:.4rem;}
+.header h1{font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1.2;}
+.header h1 span.fr{display:block;font-family:'Crimson Pro',serif;font-size:1rem;font-weight:400;font-style:italic;color:var(--ink2);margin-top:.3rem;}
+.root-badge{display:inline-block;background:var(--accent);color:#fff;font-size:.82rem;padding:.2rem .9rem;border-radius:20px;margin-top:.6rem;letter-spacing:2px;}
+.header-meta{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--ink2);margin-top:.5rem;}
+
+/* ── TOOLBAR ── */
+.toolbar{background:var(--parch3);border-bottom:1px solid #d6c8a8;padding:.6rem 1.5rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;position:relative;z-index:1;direction:ltr;}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:20px;padding:.3rem 1rem;font-size:.85rem;font-family:'Crimson Pro',serif;cursor:pointer;transition:background .18s,transform .1s;display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;}
+.btn:hover{background:var(--gold);color:var(--ink);transform:scale(1.03);}
+.btn:active{transform:scale(.96);}
+.btn.secondary{background:var(--ink2);}
+.btn.secondary:hover{background:var(--ink);}
+.btn.toggle-fr{background:var(--accent2);}
+.btn.toggle-fr:hover{background:#3e4d1e;}
+.speed-select{font-family:'Crimson Pro',serif;font-size:.85rem;border:1px solid var(--parch3);background:var(--parch);color:var(--ink);border-radius:8px;padding:.2rem .5rem;}
+.toolbar-label{font-family:'Crimson Pro',serif;font-size:.82rem;color:var(--ink2);}
+
+/* ── CONTENT ── */
+.content{padding:1.5rem 2rem 2rem;position:relative;z-index:1;}
+.sec{padding-top:1rem;scroll-margin-top:80px;}
+
+/* ── SECTION TITLE ── */
+.section-title{font-family:'Crimson Pro',serif;font-size:1rem;font-weight:700;color:var(--accent);letter-spacing:.8px;text-transform:uppercase;border-bottom:1.5px solid var(--parch3);padding-bottom:.3rem;margin:2rem 0 1rem;display:flex;align-items:center;gap:.4rem;direction:ltr;}
+
+/* ── PARAGRAPHS ── */
+.para-block{margin-bottom:1.5rem;background:rgba(255,255,255,.35);border-radius:6px;border-right:4px solid var(--parch3);padding:.9rem 1.1rem .9rem .9rem;}
+.para-block .para-audio-row{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.3rem;}
+.btn-para{background:var(--accent);color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-size:.75rem;cursor:pointer;flex-shrink:0;transition:background .15s,transform .1s;margin-top:.2rem;}
+.btn-para:hover{background:var(--gold);color:var(--ink);transform:scale(1.08);}
+.btn-para.playing{background:var(--accent2);}
+.para-he{font-family:'Noto Serif Hebrew',serif;font-size:1.08rem;line-height:2.1;color:var(--ink);direction:rtl;flex:1;}
+.hl{background:var(--highlight);border-radius:3px;padding:0 2px;}
+.para-fr{font-family:'Crimson Pro',serif;font-size:.95rem;font-style:italic;color:var(--ink2);margin-top:.5rem;line-height:1.7;direction:ltr;text-align:left;border-top:1px dashed var(--parch3);padding-top:.45rem;transition:opacity .3s,max-height .3s;overflow:hidden;}
+.para-fr.hidden{opacity:0;max-height:0;margin-top:0;padding-top:0;border-top:none;}
+
+/* ── QUOTE ── */
+.quote-block{background:var(--parch2);border-radius:6px;border:1.5px solid var(--parch3);padding:.75rem 1.1rem;margin:.8rem 0;font-weight:600;font-size:1.03rem;line-height:2.1;direction:rtl;color:var(--accent);}
+.quote-fr{font-family:'Crimson Pro',serif;font-size:.88rem;font-style:italic;color:var(--ink2);direction:ltr;text-align:left;margin:.2rem 0 0;padding:.3rem .5rem;transition:opacity .3s,max-height .3s;overflow:hidden;}
+.quote-fr.hidden{opacity:0;max-height:0;margin:0;padding:0;}
+
+/* ── COMPARE TABLE ── */
+.compare-table{width:100%;border-collapse:collapse;font-family:'Crimson Pro',serif;font-size:.93rem;margin:1rem 0 1.5rem;}
+.compare-table th{background:var(--parch3);padding:.55rem .9rem;border:1px solid #d6c8a8;font-weight:700;color:var(--accent);text-align:center;}
+.compare-table td{padding:.5rem .9rem;border:1px solid #e2d2b0;vertical-align:top;}
+.compare-table tr:nth-child(even) td{background:rgba(255,255,255,.3);}
+.compare-table td.he-col{font-family:'Noto Serif Hebrew',serif;font-size:1rem;direction:rtl;text-align:right;font-weight:600;}
+.compare-table td.fr-col{direction:ltr;text-align:left;font-style:italic;transition:opacity .3s;}
+.compare-table td.fr-col.hidden{opacity:0;}
+.compare-table td.label-col{background:rgba(201,150,12,.08);font-weight:700;color:var(--accent2);text-align:center;font-size:.85rem;}
+
+/* ── VOCAB ── */
+.vocab-grid{display:grid;gap:.4rem;}
+.vocab-card{display:grid;grid-template-columns:1.1fr 1fr 1.3fr auto;gap:.4rem;align-items:center;border-radius:5px;padding:.45rem .75rem;font-size:.92rem;transition:box-shadow .15s;}
+.vocab-card:hover{box-shadow:0 2px 8px var(--shadow);}
+.vocab-card.verb{background:var(--verb-bg);}
+.vocab-card.noun{background:var(--noun-bg);}
+.vocab-card.adj {background:var(--adj-bg);}
+.vocab-card.link{background:var(--link-bg);}
+.vocab-card.slang{background:var(--slang-bg);}
+.vocab-card.expr{background:var(--expr-bg);}
+.vhdr{display:grid;grid-template-columns:1.1fr 1fr 1.3fr auto;gap:.4rem;font-family:'Crimson Pro',serif;font-size:.75rem;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.5px;padding:.25rem .75rem;border-bottom:1px solid var(--parch3);margin-bottom:.2rem;}
+.vocab-he{font-family:'Noto Serif Hebrew',serif;font-size:1.05rem;font-weight:600;direction:rtl;text-align:right;}
+.vocab-root{font-family:'Noto Serif Hebrew',serif;font-size:.83rem;color:var(--accent);direction:rtl;text-align:right;}
+.vocab-fr-cell{font-family:'Crimson Pro',serif;font-style:italic;direction:ltr;text-align:left;transition:opacity .3s;}
+.vocab-fr-cell.hidden{opacity:0;}
+.vocab-type{font-family:'Crimson Pro',serif;font-size:.72rem;font-weight:700;color:var(--ink2);border:1px solid var(--parch3);border-radius:10px;padding:.1rem .45rem;white-space:nowrap;text-align:center;}
+
+/* ── GAME ── */
+.game-section{background:var(--parch2);border-radius:8px;border:2px solid var(--parch3);padding:1.3rem;margin:1.5rem 0;}
+.game-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;}
+.game-title{font-family:'Crimson Pro',serif;font-size:1.05rem;font-weight:700;color:var(--accent);direction:ltr;}
+.game-score-bar{display:flex;align-items:center;gap:.6rem;direction:ltr;font-family:'Crimson Pro',serif;font-size:.88rem;color:var(--ink2);}
+.score-num{font-weight:700;font-size:1.05rem;color:var(--accent);}
+.progress-bar-outer{width:120px;height:8px;background:var(--parch3);border-radius:4px;overflow:hidden;}
+.progress-bar-inner{height:100%;background:var(--accent2);border-radius:4px;transition:width .4s;}
+.game-instr{font-family:'Crimson Pro',serif;font-size:.88rem;color:var(--ink2);font-style:italic;margin-bottom:.8rem;direction:ltr;}
+.sentence-counter{font-family:'Crimson Pro',serif;font-size:.82rem;color:var(--ink2);margin-bottom:.4rem;direction:ltr;}
+.game-fr-box{background:rgba(255,255,255,.6);border-radius:5px;padding:.65rem .9rem;margin-bottom:.65rem;font-family:'Crimson Pro',serif;font-style:italic;color:var(--ink2);font-size:.93rem;direction:ltr;text-align:left;}
+.drop-zone{min-height:52px;background:rgba(255,255,255,.5);border:2px dashed var(--parch3);border-radius:6px;padding:.4rem;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.65rem;direction:rtl;transition:background .18s,border-color .18s;}
+.drop-zone.over{background:rgba(201,150,12,.1);border-color:var(--gold);}
+.drop-zone.correct{background:rgba(90,110,44,.09);border-color:var(--accent2);}
+.drop-zone.wrong{background:rgba(139,58,15,.08);border-color:var(--accent);}
+.tiles-pool{display:flex;flex-wrap:wrap;gap:.35rem;direction:rtl;margin-bottom:.8rem;min-height:44px;}
+.tile{font-family:'Noto Serif Hebrew',serif;font-size:.98rem;background:var(--parch);border:1.5px solid var(--parch3);border-radius:5px;padding:.28rem .65rem;cursor:grab;user-select:none;transition:transform .12s,box-shadow .12s,background .12s,opacity .2s;box-shadow:0 1px 3px var(--shadow);}
+.tile:hover{transform:translateY(-2px) scale(1.05);background:var(--highlight);box-shadow:0 3px 8px var(--shadow);}
+.tile:active{cursor:grabbing;transform:scale(.95);}
+.tile.placed{opacity:.3;pointer-events:none;}
+.game-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem;}
+.btn-game{font-family:'Crimson Pro',serif;font-size:.88rem;border:none;border-radius:20px;padding:.35rem 1rem;cursor:pointer;transition:background .18s,transform .1s;}
+.btn-check{background:var(--accent2);color:#fff;}
+.btn-check:hover{background:#3e4d1e;}
+.btn-reset{background:var(--parch3);color:var(--ink);}
+.btn-reset:hover{background:var(--parch);}
+.btn-next{background:var(--accent);color:#fff;}
+.btn-next:hover{background:var(--gold);color:var(--ink);}
+.btn-reveal{background:var(--ink2);color:#fff;}
+.btn-reveal:hover{background:var(--ink);}
+.btn-game:active{transform:scale(.95);}
+.feedback-msg{font-family:'Crimson Pro',serif;font-size:.93rem;min-height:1.3rem;margin-top:.4rem;font-style:italic;padding:.25rem .55rem;border-radius:4px;display:inline-block;direction:ltr;}
+.feedback-msg.ok{color:var(--accent2);background:rgba(90,110,44,.09);}
+.feedback-msg.err{color:var(--accent);background:rgba(139,58,15,.09);}
+.correct-answer-box{margin-top:.5rem;padding:.5rem .8rem;background:rgba(255,255,255,.6);border-radius:5px;border-right:3px solid var(--accent2);font-family:'Noto Serif Hebrew',serif;font-size:1rem;direction:rtl;color:var(--accent2);display:none;}
+
+/* ── FOOTER ── */
+.footer{text-align:center;font-family:'Crimson Pro',serif;font-size:.8rem;color:var(--ink2);padding:1.2rem;border-top:2px solid var(--parch3);font-style:italic;position:relative;z-index:1;}
+
+/* ══ RESPONSIVE ══ */
+/* FAB */
+#ham-btn{display:none;position:fixed;bottom:1.2rem;right:1.2rem;z-index:1000;width:52px;height:52px;background:var(--accent);color:#fff;border:none;border-radius:50%;font-size:1.4rem;box-shadow:0 4px 16px rgba(44,31,14,.35);cursor:pointer;align-items:center;justify-content:center;transition:background .2s,transform .15s;}
+#ham-btn:active{transform:scale(.92);}
+#nav-overlay{display:none;position:fixed;inset:0;background:rgba(44,31,14,.45);z-index:900;opacity:0;transition:opacity .25s;}
+#nav-overlay.open{opacity:1;}
+#mob-drawer{display:none;position:fixed;bottom:0;left:0;right:0;z-index:950;background:var(--parch2);border-radius:18px 18px 0 0;border-top:3px solid var(--accent);padding:1rem 1rem 2rem;box-shadow:0 -6px 30px rgba(44,31,14,.25);transform:translateY(100%);transition:transform .3s cubic-bezier(.25,.8,.25,1);max-height:75vh;overflow-y:auto;}
+#mob-drawer.open{transform:translateY(0);}
+.drawer-handle{width:40px;height:4px;background:var(--parch3);border-radius:2px;margin:0 auto .9rem;}
+.drawer-title{font-family:'Crimson Pro',serif;font-weight:700;font-size:.85rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;text-align:center;margin-bottom:.8rem;direction:ltr;}
+.drawer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
+.drawer-item{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:var(--parch);border:1.5px solid var(--parch3);border-radius:10px;padding:.6rem .3rem;font-family:'Crimson Pro',serif;font-size:.78rem;font-weight:600;color:var(--ink2);text-decoration:none;text-align:center;transition:background .15s,color .15s;cursor:pointer;}
+.drawer-item:active,.drawer-item:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.drawer-item .di-ico{font-size:1.3rem;}
+
+@media(max-width:900px) and (min-width:601px){
+  :root{--nav-w:58px;}
+  body{padding:1rem .3rem 3rem;}
+  nav .nav-title{font-size:0;padding:.5rem 0;}
+  nav .nav-title::after{content:'📚';font-size:1.1rem;}
+  nav a{padding:.7rem 0;justify-content:center;}
+  nav a span.nav-ico{width:auto;font-size:1.25rem;margin:0;}
+  nav a span:not(.nav-ico){display:none;}
+  .content{padding:1rem 1.2rem;}
+  .header h1{font-size:1.9rem;}
+  .vocab-card{grid-template-columns:1.1fr 1.3fr;}
+  .vhdr{grid-template-columns:1.1fr 1.3fr;}
+  .vocab-type{display:none;}
+  .vocab-root{display:none;}
+  .toolbar{padding:.5rem 1rem;gap:.5rem;}
+  .toolbar-label{display:none;}
+  .compare-table{font-size:.82rem;}
+}
+
+@media(max-width:600px){
+  body{padding:.5rem 0 5rem;}
+  nav{display:none!important;}
+  #ham-btn{display:flex;}
+  #mob-drawer{display:block;}
+  #nav-overlay{display:block;}
+  .shell{padding:0;}
+  .page{border-radius:0 0 10px 10px;margin:0;}
+  .header{padding:1.2rem 1rem 1rem;}
+  .header h1{font-size:1.6rem;}
+  .header h1 span.fr{font-size:.82rem;}
+  .header-ornament{font-size:1rem;letter-spacing:4px;}
+  .root-badge{font-size:.75rem;}
+  .toolbar{padding:.5rem .8rem;gap:.4rem;flex-wrap:wrap;}
+  .toolbar-label{display:none;}
+  .btn{font-size:.78rem;padding:.28rem .75rem;}
+  .content{padding:.9rem .9rem 1.5rem;}
+  .section-title{font-size:.88rem;margin:1.5rem 0 .8rem;}
+  .para-he{font-size:1rem;line-height:1.95;}
+  .para-fr{font-size:.88rem;}
+  .vocab-card{grid-template-columns:1fr 1fr;}
+  .vhdr{grid-template-columns:1fr 1fr;}
+  .vocab-type{display:none;}
+  .vocab-root{display:none;}
+  .compare-table th:last-child,.compare-table td:last-child{display:none;}
+  .compare-table{font-size:.78rem;}
+  .game-section{padding:1rem;}
+  .game-header{flex-direction:column;align-items:flex-start;}
+  .progress-bar-outer{width:80px;}
+  .tile{font-size:.9rem;padding:.25rem .55rem;}
+  .btn-game{font-size:.8rem;padding:.3rem .75rem;}
+  .footer{font-size:.72rem;padding:.9rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- FAB -->
+<button id="ham-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+<div id="nav-overlay" onclick="closeDrawer()"></div>
+<div id="mob-drawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-title">📚 Navigation</div>
+  <div class="drawer-grid">
+    <a class="drawer-item" href="#sec-texte"   onclick="closeDrawer()"><span class="di-ico">📜</span>Texte</a>
+    <a class="drawer-item" href="#sec-compare" onclick="closeDrawer()"><span class="di-ico">⚖️</span>Comparaison</a>
+    <a class="drawer-item" href="#sec-verbs"   onclick="closeDrawer()"><span class="di-ico">🟦</span>Verbes</a>
+    <a class="drawer-item" href="#sec-nouns"   onclick="closeDrawer()"><span class="di-ico">🟩</span>Noms</a>
+    <a class="drawer-item" href="#sec-adjs"    onclick="closeDrawer()"><span class="di-ico">🟧</span>Adjectifs</a>
+    <a class="drawer-item" href="#sec-links"   onclick="closeDrawer()"><span class="di-ico">🟪</span>Liaisons</a>
+    <a class="drawer-item" href="#sec-slang"   onclick="closeDrawer()"><span class="di-ico">🟥</span>Slang</a>
+    <a class="drawer-item" href="#sec-jeu"     onclick="closeDrawer()"><span class="di-ico">🧩</span>Jeu</a>
+  </div>
+</div>
+
+<div class="shell">
+
+<!-- ══ NAV ══ -->
+<nav id="main-nav">
+  <div class="nav-title">📚 Navigation</div>
+  <a href="#sec-texte"   class="active" onclick="setActive(this)"><span class="nav-ico">📜</span> Texte intégral</a>
+  <a href="#sec-compare" onclick="setActive(this)"><span class="nav-ico">⚖️</span> Tableau comparatif</a>
+  <a href="#sec-verbs"   onclick="setActive(this)"><span class="nav-ico">🟦</span> Verbes</a>
+  <a href="#sec-nouns"   onclick="setActive(this)"><span class="nav-ico">🟩</span> Noms</a>
+  <a href="#sec-adjs"    onclick="setActive(this)"><span class="nav-ico">🟧</span> Adjectifs</a>
+  <a href="#sec-links"   onclick="setActive(this)"><span class="nav-ico">🟪</span> Liaisons</a>
+  <a href="#sec-slang"   onclick="setActive(this)"><span class="nav-ico">🟥</span> Slang &amp; Expr.</a>
+  <a href="#sec-jeu"     onclick="setActive(this)"><span class="nav-ico">🧩</span> Jeu de tuiles</a>
+</nav>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+<div class="header">
+  <span class="header-ornament">❧ ✦ ❧</span>
+  <h1>כך שאלנו מהאיראנים את ליל הסדר
+    <span class="fr">Comment nous avons emprunté le Seder à l'Iran · Fiche pédagogique B2</span>
+  </h1>
+  <div class="root-badge">נורוז · ليل الصدر · Pâque / Nowruz</div>
+  <div class="header-meta">נתי גבאי · 23.03.26 · Niveau B2 · Hébreu sans nikoud · Mots surlignés en jaune</div>
+</div>
+
+<div class="toolbar">
+  <button class="btn" onclick="speakAll()">▶ Tout écouter</button>
+  <button class="btn secondary" onclick="stopAll()">■ Stop</button>
+  <span class="toolbar-label">Vitesse :</span>
+  <select class="speed-select" id="speed-select">
+    <option value="0.65">Lente</option>
+    <option value="0.85" selected>Normale</option>
+    <option value="1.1">Rapide</option>
+  </select>
+  <button class="btn toggle-fr" id="btn-toggle-fr" onclick="toggleFrench()">👁 Cacher le français</button>
+</div>
+
+<div class="content">
+
+<!-- ══════════ TEXTE ══════════ -->
+<div class="sec" id="sec-texte">
+<div class="section-title"><span>📜</span> הטקסט המלא · Le texte intégral</div>
+
+<!-- Intro / mise en scène -->
+<div class="para-block" data-pid="0">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(0,this)">▶</button>
+    <div class="para-he">השולחן ערוך. הדלת פתוחה. כל מי שרוצה יכול לבוא ולהצטרף. כולם בבגדים חדשים וחגיגיים, מוכנים לפתוח בארוחת החג של השנה החדשה. כל הרע כבר עלה בלהבות, ועכשיו הלב, הגוף והבית <span class="hl">נקיים</span>. מוכנים ל<span class="hl">ברכות</span> שתביא איתה עונת האביב.</div>
+  </div>
+  <div class="para-fr">La table est dressée. La porte est ouverte. Quiconque le souhaite peut venir et rejoindre la fête. Tout le monde est en habits neufs et festifs, prêt à commencer le repas de fête du Nouvel An. Tout le mal a déjà été consumé par les flammes, et maintenant le cœur, le corps et la maison sont purs. Prêts pour les bénédictions qu'apportera la saison du printemps.</div>
+</div>
+
+<div class="para-block" data-pid="1">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(1,this)">▶</button>
+    <div class="para-he">על השולחן צלחת גדולה עם <span class="hl">סימני החג</span>. את הילדים נשעשע ב<span class="hl">מתנות</span> ומשחקים, כדי שיישארו ערים. ייתכן שאנחנו מדברים על ליל הסדר המסורתי של עם ישראל. אבל ייתכן בהחלט שאנחנו דווקא מדברים על משהו אחר לגמרי: ברוכים הבאים ל<span class="hl">נורוז</span>.</div>
+  </div>
+  <div class="para-fr">Sur la table, une grande assiette avec les symboles de la fête. On distraira les enfants avec des cadeaux et des jeux pour qu'ils restent éveillés. Il se pourrait que nous parlions du Seder traditionnel du peuple d'Israël. Mais il se pourrait tout à fait que nous parlions d'autre chose : bienvenue au Nowruz.</div>
+</div>
+
+<!-- Nowruz présenté -->
+<div class="section-title" style="font-size:.9rem">🌸 הכירו את נורוז · Présentation du Nowruz</div>
+
+<div class="para-block" data-pid="2">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(2,this)">▶</button>
+    <div class="para-he">הכירו את <span class="hl">נורוז</span> – ראש השנה של הדת ה<span class="hl">זורואסטרית</span> הקדומה. זה קורה ביום ה<span class="hl">שוויון</span> – היום שבו אורך היום משתווה לאורך הלילה. ונורוז? הוא מציין את <span class="hl">ניצחון</span> האור, השמש והאש על החושך, כחלק מהתפיסה הזורואסטרית של המאבק המתמיד בין הטוב לרע.</div>
+  </div>
+  <div class="para-fr">Découvrez le Nowruz — le Nouvel An de l'ancienne religion zoroastrienne. Il a lieu au jour de l'équinoxe — le jour où la durée du jour égale celle de la nuit. Et le Nowruz ? Il marque la victoire de la lumière, du soleil et du feu sur les ténèbres, dans le cadre de la conception zoroastrienne du combat perpétuel entre le bien et le mal.</div>
+</div>
+
+<div class="para-block" data-pid="3">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(3,this)">▶</button>
+    <div class="para-he">החג הזה <span class="hl">הושרש</span> בתרבות הפרסית במידה כה עמוקה, עד שגם באיראן שאחרי האיסלאם, הוא לא נעלם. לא כולם ראו זאת בעין יפה, בטח לא האייתוללות. אבל החג היה <span class="hl">טבוע</span> בעם, והתקבע בחלקים רבים מכל מה שהיה בעבר שטחה של ה<span class="hl">אימפריה הפרסית</span> הקדומה, וכך עבר גם למדינות ושטחים נוספים שהושפעו ממנה.</div>
+  </div>
+  <div class="para-fr">Cette fête s'est enracinée si profondément dans la culture perse que même dans l'Iran post-islamique, elle n'a pas disparu. Tout le monde ne le voyait pas d'un bon œil, surtout pas les ayatollahs. Mais la fête était gravée dans le peuple, et s'est ancrée dans de nombreuses régions de ce qui était autrefois l'Empire perse, passant ainsi à d'autres pays et territoires influencés par lui.</div>
+</div>
+
+<div class="para-block" data-pid="4">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(4,this)">▶</button>
+    <div class="para-he">כ-1,200 שנים חיו ה<span class="hl">גולים</span> היהודים תחת האימפריה הפרסית. והתרבות הזו לא <span class="hl">פסחה</span> גם עליהם. חכמי היהודים, לא רק בפרס אלא גם בבל, הכירו היטב את נורוז, והחג אף מצוין בתלמוד הבבלי ואפילו בתלמוד הירושלמי. מכיוון שבסופו של דבר נורוז נקבע כחג לאומי ולא כחג דתי, יכלו גם היהודים להיחשף ולציין את החג, בלי חשש.</div>
+  </div>
+  <div class="para-fr">Pendant environ 1 200 ans, les Juifs de la diaspora vécurent sous l'Empire perse. Et cette culture ne les épargna pas non plus. Les sages juifs, non seulement en Perse mais aussi à Babylone, connaissaient bien le Nowruz — la fête est même mentionnée dans le Talmud babylonien et même dans le Talmud de Jérusalem. Comme le Nowruz fut finalement établi comme fête nationale et non religieuse, les Juifs pouvaient s'y exposer et le célébrer sans crainte.</div>
+</div>
+
+<div class="para-block" data-pid="5">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(5,this)">▶</button>
+    <div class="para-he">והמנהגים דומים בצורה <span class="hl">מחשידה</span> מאוד למנהגי חג הפסח שלנו. זה <span class="hl">הגיוני</span> מאוד שהיהודים השפיעו והושפעו מהמנהגים של התרבויות שבהן הם חיו. זה אפילו <span class="hl">מתבקש</span>. וכאשר המנהגים האלו הושרשו בתרבות פרס, הדרך גם לשאר קהילות היהודים בגולה ובארץ ישראל הייתה קצרה.</div>
+  </div>
+  <div class="para-fr">Et les coutumes ressemblent de façon suspecte à celles de notre fête de Pessah. Il est tout à fait logique que les Juifs aient influencé et été influencés par les coutumes des cultures au sein desquelles ils vivaient. C'est même attendu. Et lorsque ces coutumes s'enracinèrent dans la culture perse, le chemin vers les autres communautés juives de la diaspora et d'Israël était court.</div>
+</div>
+
+<!-- ניקיון -->
+<div class="section-title" style="font-size:.9rem">🧹 ניקיון הבית וניקיון הגוף · Nettoyage de la maison et du corps</div>
+
+<div class="para-block" data-pid="6">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(6,this)">▶</button>
+    <div class="para-he">בפרסית זה מכונה "<span class="hl">ח'אנה-תכאני</span>" – שפירושו "ניעור וזעזוע של הבית". זהו ניקיון האביב של האיראנים לקראת השנה החדשה והחג. הרוע, כך לפי האמונה הזורואסטרית, נמצא גם בלכלוך, הניקיון הוא <span class="hl">ניצחון</span> הטוב על הרע, ולכן צריך לנקות גם את הסדקים והמקומות הנסתרים ביותר.</div>
+  </div>
+  <div class="para-fr">En persan, cela s'appelle « khâne-takâni » — ce qui signifie « secouer et agiter la maison ». C'est le grand ménage de printemps des Iraniens avant le Nouvel An et la fête. Le mal, selon la croyance zoroastrienne, réside aussi dans la saleté ; le nettoyage est la victoire du bien sur le mal, et il faut donc nettoyer aussi les fissures et les endroits les plus cachés.</div>
+</div>
+
+<!-- ביעור חמץ -->
+<div class="section-title" style="font-size:.9rem">🔥 ביעור חמץ · L'élimination du hametz</div>
+
+<div class="para-block" data-pid="7">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(7,this)">▶</button>
+    <div class="para-he">שימו לב למנהג הפרסי שמקדים את החג. <span class="hl">מציתים</span> מדורה גדולה, קופצים מעליה וקוראים: "הצהיבות שלי תעבור אלייך, והאדמומיות שלך תעבור אלי". כלומר החום והאנרגיה (הבריאות, המזל הטוב) יעברו לשנה החדשה, ואילו החולי והחיוורון (ביש המזל של השנה החולפת) יישארו בשנה הקודמת.</div>
+  </div>
+  <div class="para-fr">Remarquez la coutume persane qui précède la fête. On allume un grand feu, on saute par-dessus et on crie : « Ma pâleur passe en toi, ta rougeur passe en moi ». Autrement dit, la chaleur et l'énergie (santé, bonne fortune) passent dans la nouvelle année, tandis que la maladie et la pâleur (la malchance de l'année passée) restent dans l'ancienne.</div>
+</div>
+
+<div class="para-block" data-pid="8">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(8,this)">▶</button>
+    <div class="para-he">נציין שגם אצל יהודי קווקז נפוץ המנהג של <span class="hl">דילוג</span> מעל מדורה תוך קריאת שירי הגנה מפני עין הרע. ביעור חמץ דווקא באש (שהרי אפשר היה להיפטר מהחמץ בשלל דרכים אחרות) נתפס ביהדות כיותר מדרך להיפטר פיזית מהחמץ. יש פה תפיסה של ביעור חמץ כ<span class="hl">ביעור הרע</span> של השנה החולפת והבטחת שנה חדשה טובה יותר.</div>
+  </div>
+  <div class="para-fr">Notons que chez les Juifs du Caucase, la coutume de sauter par-dessus un feu en chantant des formules de protection contre le mauvais œil est répandue. La destruction du hametz par le feu (alors qu'on aurait pu s'en débarrasser de bien d'autres manières) est perçue dans le judaïsme comme plus qu'une façon de se débarrasser physiquement du hametz — il s'agit de l'idée de brûler le mal de l'année passée et de garantir une meilleure nouvelle année.</div>
+</div>
+
+<!-- שולחן ערוך -->
+<div class="section-title" style="font-size:.9rem">🍽️ שולחן ערוך וצלחת הסדר · La table dressée et le plateau du Seder</div>
+
+<div class="para-block" data-pid="9">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(9,this)">▶</button>
+    <div class="para-he">בתחילת הנורוז מתיישבת המשפחה המורחבת סביב שולחן גדול בבגדים חדשים ונקיים בחדר מקושט ומואר. לפי האגדה הפרסית העולם כולו מונח על אחת משתי קרניו של שור אגדי הנשען על דג בים. השור מעביר את העולם מקרן אחת לקרן השנייה באותו רגע של שוויון, וכתוצאה מכך <span class="hl">נעה האדמה</span>.</div>
+  </div>
+  <div class="para-fr">Au début du Nowruz, la famille élargie s'assoit autour d'une grande table en habits neufs et propres dans une pièce décorée et éclairée. Selon la légende persane, le monde entier repose sur l'une des deux cornes d'un taureau légendaire appuyé sur un poisson dans la mer. Le taureau transfère le monde d'une corne à l'autre au moment précis de l'équinoxe, et c'est pourquoi la terre tremble.</div>
+</div>
+
+<div class="para-block" data-pid="10">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(10,this)">▶</button>
+    <div class="para-he">ואיך מזהים את התזוזה הזו של תנועת השור? מסתכלים היטב על <span class="hl">ביצה קשה</span> על מראה, או עלה ירוק בתוך צנצנת מים, ואולי נצליח לראות את התזוזה. ביצה קשה, ירקות במים, נשמע <span class="hl">מוכר</span>? ושימו לב לצלחת לשולחן הסדר של האיראנים – כן גם להם יש כזו, עם פריטים שונים כמו ביצים, פרחים, ירקות, נבטים של קטניות, ממתקים ופירות.</div>
+  </div>
+  <div class="para-fr">Et comment reconnaître ce mouvement du taureau ? On regarde attentivement un œuf dur posé sur un miroir, ou une feuille verte dans un bocal d'eau — et peut-être parviendrons-nous à voir le mouvement. Un œuf dur, des légumes dans l'eau, ça vous dit quelque chose ? Et remarquez le plateau du Seder iranien — oui, ils en ont un aussi, avec des éléments variés comme des œufs, des fleurs, des légumes, des germes de légumineuses, des sucreries et des fruits.</div>
+</div>
+
+<!-- חרוסת -->
+<div class="section-title" style="font-size:.9rem">🌾 דייסת חרוסת · La « haroset »</div>
+
+<div class="para-block" data-pid="11">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(11,this)">▶</button>
+    <div class="para-he">וגם בנורוז יש "<span class="hl">חרוסת</span>". הזורואסטרים מכינים אותה מחיטה כתושה, תירס ומעט בשר וקוראים לזה "<span class="hl">הריסה</span>", והאיראנים היום? מכינים אותה מחיטה מרוסקת בתוספת אגוזים ושקדים ומכנים אותה בשם <span class="hl">סאמאנו</span>. הם מאמינים שמאכל זה יבטיח <span class="hl">פריון</span>, שגשוג ומתיקות בשנה החדשה. אפילו המילים <em>הריסה</em> ו<em>חרוסת</em> דומות.</div>
+  </div>
+  <div class="para-fr">Le Nowruz a lui aussi sa « haroset ». Les zoroastriens la préparent avec du blé pilé, du maïs et un peu de viande, et l'appellent « harisa ». Les Iraniens d'aujourd'hui ? Ils la préparent avec du blé écrasé additionné de noix et d'amandes, et l'appellent « samanu ». Ils croient que cet aliment garantira fertilité, prospérité et douceur pour la nouvelle année. Même les mots harisa et haroset se ressemblent.</div>
+</div>
+
+<!-- פתיחת דלת -->
+<div class="section-title" style="font-size:.9rem">🚪 פתיחת דלת הבית · L'ouverture de la porte</div>
+
+<div class="para-block" data-pid="12">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(12,this)">▶</button>
+    <div class="para-he">ומה לגבי פתיחת דלת הבית כדי "שכל דכפין" יוכל להיכנס ולהצטרף? אז בנורוז במהלך החג נהוג <span class="hl">לארח</span> ולהתארח, ללא הזמנה מראש, תוך <span class="hl">ביטול המחיצות</span> המעמדיות והחברתיות, בבתי השכנים או בכל בית שתירצה, תוך כדי השארת דלת הבית פתוחה כדי להדגיש שכולם מוזמנים.</div>
+  </div>
+  <div class="para-fr">Et qu'en est-il de l'ouverture de la porte pour que « tout affamé vienne et mange » ? Durant le Nowruz, il est d'usage d'accueillir et d'être accueilli sans invitation préalable, en effaçant les cloisons sociales et de classe, chez les voisins ou dans n'importe quelle maison, en laissant la porte ouverte pour souligner que tout le monde est invité.</div>
+</div>
+
+<div class="para-block" data-pid="13">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(13,this)">▶</button>
+    <div class="para-he">גם ברוב ארצות המזרח (בניגוד לקהילות <span class="hl">אשכנז</span>, בהן חששו במיוחד בפסח מ<span class="hl">עלילות דם</span>) היתה דלת הבית פתוחה מתחילת הסדר ועד סופו, כמו בתקופת התלמוד.</div>
+  </div>
+  <div class="para-fr">Dans la plupart des pays orientaux aussi (contrairement aux communautés ashkénazes, qui craignaient particulièrement à Pessah les accusations de meurtre rituel), la porte de la maison restait ouverte du début à la fin du Seder, comme à l'époque du Talmud.</div>
+</div>
+
+<!-- אפיקומן -->
+<div class="section-title" style="font-size:.9rem">🌿 אפיקומן ובצל ירוק · L'afikoman et la ciboulette verte</div>
+
+<div class="para-block" data-pid="14">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(14,this)">▶</button>
+    <div class="para-he">יש כמה וכמה אינדיקציות למסורות עתיקות בנורוז שבהן היה מנהג <span class="hl">לחטוף</span> ממתקים או לחם זה מזה, גם כדי שהמסובים לא יירדמו, וגם כדי לשתף את הילדים במנהגי החג. המנהגים האלו די נעלמו מהשולחן הזורואסטרי, ומה שכן שרד קצת משונה: בימי הביניים היה נהוג שאנשים הצליפו זה בזה ברצועות עור, ותלמידים הכו במוריהם ועניים החטיפו לעשירים.</div>
+  </div>
+  <div class="para-fr">Il existe plusieurs indications de traditions anciennes lors du Nowruz où l'on avait coutume de se dérober bonbons ou pain les uns aux autres, à la fois pour que les convives ne s'endorment pas et pour impliquer les enfants dans les coutumes de la fête. Ces coutumes ont à peu près disparu de la table zoroastrienne, et ce qui a survécu est un peu étrange : au Moyen Âge, il était d'usage que les gens se fouettent avec des courroies de cuir, que les élèves frappent leurs maîtres et que les pauvres en donnent aux riches.</div>
+</div>
+
+<div class="para-block" data-pid="15">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(15,this)">▶</button>
+    <div class="para-he">את גלגולו של המנהג הזה תוכלו לראות כמעט בכל שולחן ליל סדר של משפחות יהודיות ממוצא פרסי, שמקפידות עד היום להכות את כל בני המשפחה, ב<span class="hl">בצלים ירוקים</span>, לצלילי הקראת "<span class="hl">דיינו</span>" בהגדה. חג אביב שמח! לכולם.</div>
+  </div>
+  <div class="para-fr">On peut voir la réincarnation de cette coutume à presque chaque table du Seder des familles juives d'origine persane, qui continuent aujourd'hui encore de frapper tous les membres de la famille avec des oignons verts, au son de la récitation de « Dayenu » dans la Haggada. Joyeuse fête du printemps à tous !</div>
+</div>
+
+</div><!-- end sec-texte -->
+
+<!-- ══════════ TABLEAU COMPARATIF ══════════ -->
+<div class="sec" id="sec-compare">
+<div class="section-title"><span>⚖️</span> השוואה · Tableau comparatif Nowruz / Pessah</div>
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th style="direction:ltr;width:20%">Thème</th>
+      <th style="direction:rtl;width:38%">נורוז (פרסי-זורואסטרי)</th>
+      <th style="direction:rtl;width:38%">פסח (יהודי)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="label-col">🧹 Nettoyage</td>
+      <td class="he-col">ח'אנה-תכאני — ניעור הבית, ניקוי כל הסדקים</td>
+      <td class="he-col">בדיקת חמץ וביעורו, ניקיון האביב</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">🔥 Feu purificateur</td>
+      <td class="he-col">קפיצה מעל מדורה — שריפת הרע, הזמנת הטוב</td>
+      <td class="he-col">ביעור חמץ באש — שריפת הרע של השנה</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">🍽️ Plateau / assiette</td>
+      <td class="he-col">צלחת הנורוז (הַפְט-סִין) עם 7+ פריטים סמליים</td>
+      <td class="he-col">קערת הסדר עם מרור, חרוסת, ביצה, זרוע…</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">🥚 Œuf + légume</td>
+      <td class="he-col">ביצה קשה על מראה, עלה ירוק בצנצנת מים</td>
+      <td class="he-col">ביצה ב"קערת הסדר", כרפס בגבול מלח</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">🌾 Pâte / porridge</td>
+      <td class="he-col">סאמאנו (חיטה + אגוזים) = הריסה הזורואסטרית</td>
+      <td class="he-col">חרוסת (פירות + אגוזים + יין)</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">🚪 Porte ouverte</td>
+      <td class="he-col">דלת פתוחה לכל אורח בלי הזמנה, ביטול מחיצות חברתיות</td>
+      <td class="he-col">"כל דכפין ייתי ויכול" — דלת פתוחה בקהילות המזרח</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">👧 Enfants éveillés</td>
+      <td class="he-col">מתנות ומשחקים כדי שהילדים יישארו ערים</td>
+      <td class="he-col">אפיקומן — חטיפה כדי שהילדים לא יירדמו</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">🌿 Fouet / ciboulette</td>
+      <td class="he-col">הצלפה ברצועות עור בימי הביניים</td>
+      <td class="he-col">הכאה בבצלים ירוקים בזמן "דיינו" (עדות פרסית)</td>
+    </tr>
+    <tr>
+      <td class="label-col fr-col">🌞 Lumière / printemps</td>
+      <td class="he-col">ניצחון האור על החושך ביום השוויון (21 מרץ)</td>
+      <td class="he-col">יציאת מצרים בחודש האביב, ניצחון החירות</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══════════ VOCABULAIRE ══════════ -->
+
+<!-- VERBES -->
+<div class="sec" id="sec-verbs">
+<div class="section-title"><span>🟦</span> פעלים · Verbes (avec racine et binyan)</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>שורש / בניין</div><div>Traduction</div><div>Type</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לחגוג</div><div class="vocab-root">ח.ג.ג · פָּעַל</div><div class="vocab-fr-cell">célébrer, fêter</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להשרש</div><div class="vocab-root">ש.ר.ש · הִפְעִיל</div><div class="vocab-fr-cell">enraciner, ancrer (dans une culture)</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לציין</div><div class="vocab-root">צ.י.נ · פִּיעֵל</div><div class="vocab-fr-cell">marquer, commémorer, noter</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לפסוח על</div><div class="vocab-root">פ.ס.ח · פָּעַל</div><div class="vocab-fr-cell">passer au-dessus de, épargner</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להיחשף</div><div class="vocab-root">ח.ש.פ · נִפְעַל</div><div class="vocab-fr-cell">s'exposer, être exposé à</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להשפיע / להיות מושפע</div><div class="vocab-root">ש.פ.ע · הִפְעִיל / נִפְעַל</div><div class="vocab-fr-cell">influencer / être influencé</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לדלג / לקפוץ</div><div class="vocab-root">ד.ל.ג / ק.פ.צ · פָּעַל</div><div class="vocab-fr-cell">sauter, bondir (par-dessus)</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להציק</div><div class="vocab-root">צ.ו.ק · הִפְעִיל</div><div class="vocab-fr-cell">accabler, opprimer, contraindre</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לחטוף</div><div class="vocab-root">ח.ט.פ · פָּעַל</div><div class="vocab-fr-cell">dérober, saisir (l'afikoman)</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להתקבע</div><div class="vocab-root">ק.ב.ע · הִתְפַּעֵל</div><div class="vocab-fr-cell">s'ancrer, se fixer (coutume)</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לנקות / לנעור</div><div class="vocab-root">נ.ק.ה / נ.ע.ר · פִּיעֵל</div><div class="vocab-fr-cell">nettoyer / secouer, agiter</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להכות</div><div class="vocab-root">נ.כ.ה · הִפְעִיל</div><div class="vocab-fr-cell">frapper, battre</div><div class="vocab-type">verbe</div></div>
+</div>
+</div>
+
+<!-- NOMS -->
+<div class="sec" id="sec-nouns">
+<div class="section-title"><span>🟩</span> שמות עצם · Noms</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>שורש / מקור</div><div>Traduction</div><div>Type</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">נורוז</div><div class="vocab-root">פרסית: Nowruz = יום חדש</div><div class="vocab-fr-cell">Nowruz (Nouvel An persan)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">זורואסטריות</div><div class="vocab-root">—</div><div class="vocab-fr-cell">zoroastrisme (religion iranienne ancienne)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">ביעור חמץ</div><div class="vocab-root">ב.ע.ר · פִּיעֵל</div><div class="vocab-fr-cell">élimination du hametz (levain)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">אפיקומן</div><div class="vocab-root">יוונית: epikomon</div><div class="vocab-fr-cell">afikoman (morceau de matsa caché)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">חרוסת / הריסה / סאמאנו</div><div class="vocab-root">—</div><div class="vocab-fr-cell">haroset / harisa / samanu</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">שוויון (יום השוויון)</div><div class="vocab-root">ש.ו.ה · פִּיעֵל</div><div class="vocab-fr-cell">équinoxe</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">מדורה</div><div class="vocab-root">ד.ו.ר</div><div class="vocab-fr-cell">bûcher, feu de joie</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">גולים / גולה</div><div class="vocab-root">ג.ל.ה</div><div class="vocab-fr-cell">diaspora, exilés, galout</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">אייתוללה</div><div class="vocab-root">ערבית: Allah + signe</div><div class="vocab-fr-cell">ayatollah</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">מחיצה (ז"ר: מחיצות)</div><div class="vocab-root">ח.צ.ה</div><div class="vocab-fr-cell">cloison (sociale, de classe)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">עלילת דם</div><div class="vocab-root">ע.ל.ל / ד.מ.מ</div><div class="vocab-fr-cell">accusation de meurtre rituel</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">ניצחון</div><div class="vocab-root">נ.צ.ח · פִּיעֵל</div><div class="vocab-fr-cell">victoire, triomphe</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">פריון / שגשוג</div><div class="vocab-root">פ.ר.ה / ש.ג.ש</div><div class="vocab-fr-cell">fertilité / prospérité</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">בצל ירוק</div><div class="vocab-root">—</div><div class="vocab-fr-cell">oignon vert, ciboulette (Seder persan)</div><div class="vocab-type">nom</div></div>
+</div>
+</div>
+
+<!-- ADJECTIFS -->
+<div class="sec" id="sec-adjs">
+<div class="section-title"><span>🟧</span> שמות תואר · Adjectifs</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>שורש</div><div>Traduction</div><div>Type</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מחשיד</div><div class="vocab-root">ח.ש.ד · מְפַעֵל</div><div class="vocab-fr-cell">suspect, qui éveille les soupçons</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">הגיוני</div><div class="vocab-root">ה.ג.י · —</div><div class="vocab-fr-cell">logique, sensé, cohérent</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מתבקש</div><div class="vocab-root">ב.ק.ש · מְבֻקָּשׁ</div><div class="vocab-fr-cell">attendu, naturel, qui va de soi</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">עתיק</div><div class="vocab-root">ע.ת.ק</div><div class="vocab-fr-cell">antique, très ancien</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מקסים</div><div class="vocab-root">ק.ס.מ · מְפַעֵל</div><div class="vocab-fr-cell">enchanteur, charmant, fascinant</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מורחב</div><div class="vocab-root">ר.ח.ב · מְפֻעָּל</div><div class="vocab-fr-cell">élargi (famille élargie)</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">נסתר</div><div class="vocab-root">ס.ת.ר · נִפְעַל</div><div class="vocab-fr-cell">caché, secret</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מקושט</div><div class="vocab-root">ק.ש.ט · מְפֻעָּל</div><div class="vocab-fr-cell">décoré, orné</div><div class="vocab-type">adj.</div></div>
+</div>
+</div>
+
+<!-- LIAISONS -->
+<div class="sec" id="sec-links">
+<div class="section-title"><span>🟪</span> מילות קישור · Mots de liaison</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>—</div><div>Traduction + usage</div><div>Type</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">ייתכן ש-</div><div class="vocab-root">—</div><div class="vocab-fr-cell">il se pourrait que… (hypothèse)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">דווקא</div><div class="vocab-root">—</div><div class="vocab-fr-cell">justement, précisément, au contraire</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">מכיוון ש-</div><div class="vocab-root">—</div><div class="vocab-fr-cell">étant donné que, puisque (cause)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">בסופו של דבר</div><div class="vocab-root">—</div><div class="vocab-fr-cell">au bout du compte, finalement</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">שהרי</div><div class="vocab-root">—</div><div class="vocab-fr-cell">en effet, car (justification littéraire)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">בניגוד ל-</div><div class="vocab-root">—</div><div class="vocab-fr-cell">contrairement à, à l'opposé de</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">כאשר / כש-</div><div class="vocab-root">—</div><div class="vocab-fr-cell">lorsque, quand (simultanéité)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">לא רק… אלא גם</div><div class="vocab-root">—</div><div class="vocab-fr-cell">non seulement… mais aussi</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">עד כדי כך</div><div class="vocab-root">—</div><div class="vocab-fr-cell">à tel point que</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">כחלק מ-</div><div class="vocab-root">—</div><div class="vocab-fr-cell">dans le cadre de, en tant que partie de</div><div class="vocab-type">liaison</div></div>
+</div>
+</div>
+
+<!-- SLANG + EXPR -->
+<div class="sec" id="sec-slang">
+<div class="section-title"><span>🟥</span> סלנג וביטויים · Slang et expressions idiomatiques</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>ביטוי</div><div>—</div><div>Sens + usage</div><div>Type</div></div>
+  <div class="vocab-card slang"><div class="vocab-he hl">תחשבו שוב</div><div class="vocab-root">—</div><div class="vocab-fr-cell">réfléchissez encore / détrompez-vous !</div><div class="vocab-type">slang</div></div>
+  <div class="vocab-card slang"><div class="vocab-he hl">נשמע מוכר?</div><div class="vocab-root">—</div><div class="vocab-fr-cell">ça vous dit quelque chose ? (rhétorique)</div><div class="vocab-type">slang</div></div>
+  <div class="vocab-card slang"><div class="vocab-he hl">רגע, מה?</div><div class="vocab-root">—</div><div class="vocab-fr-cell">attends, quoi ? (surprise comique)</div><div class="vocab-type">slang</div></div>
+  <div class="vocab-card slang"><div class="vocab-he hl">ברוכים הבאים ל-</div><div class="vocab-root">—</div><div class="vocab-fr-cell">bienvenue à / dans… (présentation)</div><div class="vocab-type">slang</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">לא ראה זאת בעין יפה</div><div class="vocab-root">—</div><div class="vocab-fr-cell">ne pas voir d'un bon œil, désapprouver</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">הדרך הייתה קצרה</div><div class="vocab-root">—</div><div class="vocab-fr-cell">le chemin était court (diffusion rapide)</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">כל דכפין ייתי ויכול</div><div class="vocab-root">ארמית — הגדה</div><div class="vocab-fr-cell">tout affamé vienne et mange (Haggada)</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">טבוע בעם</div><div class="vocab-root">—</div><div class="vocab-fr-cell">gravé dans le peuple, profondément enraciné</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">דמיון מחשיד (ומקסים)</div><div class="vocab-root">—</div><div class="vocab-fr-cell">ressemblance suspecte (et charmante)</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">שנדגים?</div><div class="vocab-root">—</div><div class="vocab-fr-cell">on illustre ? on donne un exemple ? (oral vivant)</div><div class="vocab-type">expr.</div></div>
+</div>
+</div>
+
+<!-- ══════════ JEU DE TUILES ══════════ -->
+<div class="sec" id="sec-jeu">
+<div class="section-title"><span>🧩</span> משחק הפסיפס · Jeu de tuiles — Reconstituer les phrases</div>
+
+<div class="game-section">
+  <div class="game-header">
+    <div class="game-title">🎮 Remettez les tuiles dans le bon ordre</div>
+    <div class="game-score-bar">
+      <span>Score :</span>
+      <span class="score-num" id="g-score">0 / 0</span>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="g-progress" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="game-instr">Cliquez ou glissez les tuiles hébraïques pour reconstituer la phrase. La traduction française vous guide.</div>
+  <div class="sentence-counter" id="g-counter">Phrase 1 / 10</div>
+  <div id="g-container"></div>
+  <div class="game-controls">
+    <button class="btn-game btn-check"  onclick="gCheck()">✔ Vérifier</button>
+    <button class="btn-game btn-reset"  onclick="gReset()">↩ Réinitialiser</button>
+    <button class="btn-game btn-reveal" onclick="gReveal()">💡 Voir la réponse</button>
+    <button class="btn-game btn-next"   onclick="gNext()">➜ Suivant</button>
+  </div>
+  <div class="feedback-msg" id="g-feedback"></div>
+  <div class="correct-answer-box" id="g-answer-box"></div>
+</div>
+
+</div><!-- end sec-jeu -->
+</div><!-- end content -->
+
+<div class="footer">
+  Fiche pédagogique hébreu-français · Niveau B2 · Charte parchemin · Noto Serif Hebrew + Crimson Pro<br>
+  נתי גבאי, «כך שאלנו מהאיראנים את ליל הסדר» · 23.03.26 · Basé sur : Dr. Esther Shkalim, «מה נשתנה באמת?»
+</div>
+</div><!-- end page -->
+</div><!-- end shell -->
+
+<script>
+/* ══════════════════════════════════════
+   AUDIO — tous les paragraphes du texte
+══════════════════════════════════════ */
+const PARAS = [
+  /* 0 */ "השולחן ערוך. הדלת פתוחה. כל מי שרוצה יכול לבוא ולהצטרף. כולם בבגדים חדשים וחגיגיים, מוכנים לפתוח בארוחת החג של השנה החדשה. כל הרע כבר עלה בלהבות, ועכשיו הלב, הגוף והבית נקיים. מוכנים לברכות שתביא איתה עונת האביב.",
+  /* 1 */ "על השולחן צלחת גדולה עם סימני החג. את הילדים נשעשע במתנות ומשחקים, כדי שיישארו ערים. ייתכן שאנחנו מדברים על ליל הסדר המסורתי של עם ישראל. אבל ייתכן בהחלט שאנחנו דווקא מדברים על משהו אחר לגמרי: ברוכים הבאים לנורוז.",
+  /* 2 */ "הכירו את נורוז, ראש השנה של הדת הזורואסטרית הקדומה. זה קורה ביום השוויון, היום שבו אורך היום משתווה לאורך הלילה. ונורוז? הוא מציין את ניצחון האור, השמש והאש על החושך, כחלק מהתפיסה הזורואסטרית של המאבק המתמיד בין הטוב לרע.",
+  /* 3 */ "החג הזה הושרש בתרבות הפרסית במידה כה עמוקה, עד שגם באיראן שאחרי האיסלאם, הוא לא נעלם. לא כולם ראו זאת בעין יפה, בטח לא האייתוללות. אבל החג היה טבוע בעם, והתקבע בחלקים רבים מכל מה שהיה בעבר שטחה של האימפריה הפרסית הקדומה.",
+  /* 4 */ "כ-1,200 שנים חיו הגולים היהודים תחת האימפריה הפרסית. והתרבות הזו לא פסחה גם עליהם. חכמי היהודים הכירו היטב את נורוז, והחג אף מצוין בתלמוד הבבלי ואפילו בתלמוד הירושלמי. מכיוון שנורוז נקבע כחג לאומי ולא כחג דתי, יכלו גם היהודים להיחשף ולציין את החג, בלי חשש.",
+  /* 5 */ "והמנהגים דומים בצורה מחשידה מאוד למנהגי חג הפסח שלנו. זה הגיוני מאוד שהיהודים השפיעו והושפעו מהמנהגים של התרבויות שבהן הם חיו. זה אפילו מתבקש.",
+  /* 6 */ "בפרסית זה מכונה ח'אנה-תכאני, שפירושו ניעור וזעזוע של הבית. זהו ניקיון האביב של האיראנים לקראת השנה החדשה והחג. הרוע, כך לפי האמונה הזורואסטרית, נמצא גם בלכלוך, הניקיון הוא ניצחון הטוב על הרע, ולכן צריך לנקות גם את הסדקים והמקומות הנסתרים ביותר.",
+  /* 7 */ "שימו לב למנהג הפרסי שמקדים את החג. מציתים מדורה גדולה, קופצים מעליה וקוראים: הצהיבות שלי תעבור אלייך, והאדמומיות שלך תעבור אלי. כלומר החום והאנרגיה יעברו לשנה החדשה, ואילו החולי והחיוורון יישארו בשנה הקודמת.",
+  /* 8 */ "גם אצל יהודי קווקז נפוץ המנהג של דילוג מעל מדורה תוך קריאת שירי הגנה מפני עין הרע. ביעור חמץ דווקא באש נתפס ביהדות כביעור הרע של השנה החולפת והבטחת שנה חדשה טובה יותר.",
+  /* 9 */ "בתחילת הנורוז מתיישבת המשפחה המורחבת סביב שולחן גדול בבגדים חדשים ונקיים בחדר מקושט ומואר. לפי האגדה הפרסית העולם כולו מונח על אחת משתי קרניו של שור אגדי הנשען על דג בים. השור מעביר את העולם מקרן אחת לקרן השנייה באותו רגע של שוויון, וכתוצאה מכך נעה האדמה.",
+  /* 10 */ "ואיך מזהים את התזוזה הזו של תנועת השור? מסתכלים היטב על ביצה קשה על מראה, או עלה ירוק בתוך צנצנת מים, ואולי נצליח לראות את התזוזה. ביצה קשה, ירקות במים, נשמע מוכר? גם לאיראנים יש צלחת סדר, עם ביצים, פרחים, ירקות, נבטים של קטניות, ממתקים ופירות.",
+  /* 11 */ "וגם בנורוז יש חרוסת. הזורואסטרים מכינים אותה מחיטה כתושה, תירס ומעט בשר וקוראים לזה הריסה, והאיראנים היום? מכינים אותה מחיטה מרוסקת בתוספת אגוזים ושקדים ומכנים אותה בשם סאמאנו. הם מאמינים שמאכל זה יבטיח פריון, שגשוג ומתיקות בשנה החדשה. אפילו המילים הריסה וחרוסת דומות.",
+  /* 12 */ "ומה לגבי פתיחת דלת הבית כדי שכל דכפין יוכל להיכנס ולהצטרף? אז בנורוז במהלך החג נהוג לארח ולהתארח, ללא הזמנה מראש, תוך ביטול המחיצות המעמדיות והחברתיות, בבתי השכנים או בכל בית שתירצה.",
+  /* 13 */ "גם ברוב ארצות המזרח היתה דלת הבית פתוחה מתחילת הסדר ועד סופו, כמו בתקופת התלמוד.",
+  /* 14 */ "יש כמה וכמה אינדיקציות למסורות עתיקות בנורוז שבהן היה מנהג לחטוף ממתקים או לחם זה מזה, גם כדי שהמסובים לא יירדמו, וגם כדי לשתף את הילדים במנהגי החג.",
+  /* 15 */ "את גלגולו של המנהג הזה תוכלו לראות כמעט בכל שולחן ליל סדר של משפחות יהודיות ממוצא פרסי, שמקפידות עד היום להכות את כל בני המשפחה, בבצלים ירוקים, לצלילי הקראת דיינו בהגדה. חג אביב שמח לכולם."
+];
+
+let _synth=window.speechSynthesis, _speakAll=false, _allIdx=0, _currentBtn=null;
+function getRate(){return parseFloat(document.getElementById('speed-select').value);}
+function speakText(text,btn){
+  stopAll();
+  if(_currentBtn){_currentBtn.classList.remove('playing');_currentBtn.textContent='▶';}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='he-IL';u.rate=getRate();
+  if(btn){btn.classList.add('playing');btn.textContent='■';_currentBtn=btn;
+    u.onend=()=>{btn.classList.remove('playing');btn.textContent='▶';_currentBtn=null;};}
+  _synth.speak(u);
+}
+function speakPara(idx,btn){stopAll();speakText(PARAS[idx],btn);}
+function speakAll(){stopAll();_speakAll=true;_allIdx=0;_nextAll();}
+function _nextAll(){
+  if(!_speakAll||_allIdx>=PARAS.length){_speakAll=false;return;}
+  const u=new SpeechSynthesisUtterance(PARAS[_allIdx]);
+  u.lang='he-IL';u.rate=getRate();
+  u.onend=()=>{_allIdx++;_nextAll();};
+  _synth.speak(u);
+}
+function stopAll(){
+  _speakAll=false;_synth.cancel();
+  if(_currentBtn){_currentBtn.classList.remove('playing');_currentBtn.textContent='▶';_currentBtn=null;}
+}
+
+/* ══ TOGGLE FRENCH ══ */
+let frHidden=false;
+function toggleFrench(){
+  frHidden=!frHidden;
+  document.querySelectorAll('.para-fr,.quote-fr').forEach(el=>el.classList.toggle('hidden',frHidden));
+  document.querySelectorAll('.vocab-fr-cell').forEach(el=>el.classList.toggle('hidden',frHidden));
+  document.querySelectorAll('.compare-table td.fr-col').forEach(el=>el.classList.toggle('hidden',frHidden));
+  document.getElementById('btn-toggle-fr').textContent=frHidden?'👁 Montrer le français':'👁 Cacher le français';
+}
+
+/* ══ NAV ══ */
+function setActive(el){document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));el.classList.add('active');}
+
+/* ══ MOBILE DRAWER ══ */
+function openDrawer(){
+  document.getElementById('mob-drawer').classList.add('open');
+  document.getElementById('nav-overlay').classList.add('open');
+  document.getElementById('ham-btn').textContent='✕';
+}
+function closeDrawer(){
+  document.getElementById('mob-drawer').classList.remove('open');
+  document.getElementById('nav-overlay').classList.remove('open');
+  document.getElementById('ham-btn').textContent='☰';
+}
+(function(){
+  let sy=0;const dr=document.getElementById('mob-drawer');
+  dr.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;},{passive:true});
+  dr.addEventListener('touchend',e=>{if(e.changedTouches[0].clientY-sy>60)closeDrawer();},{passive:true});
+})();
+
+/* ══ JEU DE TUILES ══
+   Phrases tirées mot à mot du texte source
+══════════════════════════════════════════ */
+const SENTENCES=[
+  {
+    fr:"La table est dressée. La porte est ouverte.",
+    he:["השולחן","ערוך","הדלת","פתוחה"],
+    audio:"השולחן ערוך. הדלת פתוחה."
+  },
+  {
+    fr:"Bienvenue au Nowruz.",
+    he:["ברוכים","הבאים","לנורוז"],
+    audio:"ברוכים הבאים לנורוז."
+  },
+  {
+    fr:"Les coutumes ressemblent de façon suspecte aux coutumes de notre fête de Pessah.",
+    he:["המנהגים","דומים","בצורה","מחשידה","למנהגי","חג","הפסח"],
+    audio:"המנהגים דומים בצורה מחשידה למנהגי חג הפסח."
+  },
+  {
+    fr:"C'est tout à fait logique que les Juifs aient influencé et été influencés.",
+    he:["זה","הגיוני","מאוד","שהיהודים","השפיעו","והושפעו"],
+    audio:"זה הגיוני מאוד שהיהודים השפיעו והושפעו."
+  },
+  {
+    fr:"On allume un grand feu et on saute par-dessus.",
+    he:["מציתים","מדורה","גדולה","קופצים","מעליה"],
+    audio:"מציתים מדורה גדולה, קופצים מעליה."
+  },
+  {
+    fr:"La victoire du bien sur le mal, c'est pour cela qu'il faut nettoyer les endroits les plus cachés.",
+    he:["הניקיון","הוא","ניצחון","הטוב","על","הרע"],
+    audio:"הניקיון הוא ניצחון הטוב על הרע."
+  },
+  {
+    fr:"Pendant environ 1200 ans, les Juifs de la diaspora vécurent sous l'Empire perse.",
+    he:["כ-1,200","שנים","חיו","הגולים","היהודים","תחת","האימפריה","הפרסית"],
+    audio:"כ-1,200 שנים חיו הגולים היהודים תחת האימפריה הפרסית."
+  },
+  {
+    fr:"La fête était gravée dans le peuple.",
+    he:["החג","היה","טבוע","בעם"],
+    audio:"החג היה טבוע בעם."
+  },
+  {
+    fr:"Même les mots harisa et haroset se ressemblent.",
+    he:["אפילו","המילים","הריסה","וחרוסת","דומות"],
+    audio:"אפילו המילים הריסה וחרוסת דומות."
+  },
+  {
+    fr:"Frapper tous les membres de la famille avec des oignons verts au son de « Dayenu ».",
+    he:["להכות","את","כל","בני","המשפחה","בבצלים","ירוקים","לצלילי","דיינו"],
+    audio:"להכות את כל בני המשפחה בבצלים ירוקים לצלילי דיינו."
+  }
+];
+
+let gIdx=0,gCorrect=0,gAttempts=0,gChecked=false;
+function gShuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function gRender(){
+  gChecked=false;
+  const s=SENTENCES[gIdx];
+  let pool;
+  do{pool=gShuffle(s.he);}while(s.he.length>1&&pool.join()==s.he.join());
+  document.getElementById('g-counter').textContent=`Phrase ${gIdx+1} / ${SENTENCES.length}`;
+  document.getElementById('g-feedback').textContent='';
+  document.getElementById('g-feedback').className='feedback-msg';
+  document.getElementById('g-answer-box').style.display='none';
+  document.getElementById('g-container').innerHTML=`
+    <div class="game-fr-box">${s.fr}</div>
+    <div class="drop-zone" id="g-dz"></div>
+    <div class="tiles-pool" id="g-pool">
+      ${pool.map((w,i)=>`<div class="tile" id="gt${i}" draggable="true" data-word="${w}" ondragstart="gDragStart(event)" onclick="gClickTile(this)">${w}</div>`).join('')}
+    </div>`;
+  gSetupDrop();gUpdateScore();
+}
+function gSetupDrop(){
+  const dz=document.getElementById('g-dz');
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const tile=document.getElementById(e.dataTransfer.getData('text/plain'));if(tile&&!tile.classList.contains('placed'))gMoveTile(tile);});
+}
+function gDragStart(e){e.dataTransfer.setData('text/plain',e.target.id);}
+function gClickTile(tile){
+  if(gChecked)return;
+  const pool=document.getElementById('g-pool');
+  if(tile.parentElement===pool){gMoveTile(tile);}
+  else{const orig=document.getElementById(tile.id.replace('gd-',''));if(orig)orig.classList.remove('placed');tile.remove();}
+}
+function gMoveTile(tile){
+  if(gChecked)return;
+  tile.classList.add('placed');
+  const clone=tile.cloneNode(true);
+  clone.id='gd-'+tile.id;clone.setAttribute('draggable','false');
+  clone.onclick=()=>gClickTile(clone);
+  document.getElementById('g-dz').appendChild(clone);
+}
+function gCheck(){
+  if(gChecked)return;
+  const s=SENTENCES[gIdx];
+  const dz=document.getElementById('g-dz');
+  const placed=[...dz.querySelectorAll('.tile')].map(t=>t.dataset.word);
+  if(placed.length===0){gFeedback('Placez des tuiles dans la zone bleue d\'abord !','err');return;}
+  gAttempts++;gChecked=true;
+  const ok=placed.length===s.he.length&&placed.every((w,i)=>w===s.he[i]);
+  dz.classList.remove('correct','wrong');
+  if(ok){gCorrect++;dz.classList.add('correct');gFeedback('✔ Parfait ! Phrase correcte.','ok');speakText(s.audio,null);}
+  else{dz.classList.add('wrong');gFeedback('✗ Pas tout à fait — voir la réponse ou réessayez.','err');}
+  gUpdateScore();
+}
+function gReveal(){
+  const s=SENTENCES[gIdx];
+  const box=document.getElementById('g-answer-box');
+  box.textContent='✔ '+s.he.join(' ');box.style.display='block';speakText(s.audio,null);
+}
+function gReset(){
+  gChecked=false;
+  const dz=document.getElementById('g-dz');
+  [...dz.querySelectorAll('.tile')].forEach(c=>{const orig=document.getElementById(c.id.replace('gd-',''));if(orig)orig.classList.remove('placed');c.remove();});
+  dz.classList.remove('correct','wrong');
+  document.getElementById('g-feedback').textContent='';
+  document.getElementById('g-answer-box').style.display='none';
+}
+function gNext(){gIdx=(gIdx+1)%SENTENCES.length;gRender();}
+function gFeedback(msg,type){const el=document.getElementById('g-feedback');el.textContent=msg;el.className='feedback-msg '+type;}
+function gUpdateScore(){
+  document.getElementById('g-score').textContent=`${gCorrect} / ${gAttempts}`;
+  document.getElementById('g-progress').style.width=Math.min(gCorrect/SENTENCES.length*100,100)+'%';
+}
+
+gRender();
+</script>
+</body>
+</html>

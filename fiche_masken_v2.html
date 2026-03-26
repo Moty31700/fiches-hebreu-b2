@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסכן – מסכנות · Fiche Pédagogique B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parch: #f5ecd7;
+  --parch2: #ede0c4;
+  --parch3: #e2d2b0;
+  --ink: #2c1f0e;
+  --ink2: #4a3420;
+  --accent: #8b3a0f;
+  --accent2: #5a6e2c;
+  --gold: #c9960c;
+  --highlight: #ffe066;
+  --shadow: rgba(44,31,14,0.18);
+  --nav-w: 210px;
+  --verb-bg: #dce8f0;
+  --noun-bg: #e8f0dc;
+  --adj-bg:  #f0e8dc;
+  --link-bg: #e8dcf0;
+  --slang-bg:#f0dcdc;
+  --expr-bg: #dcf0ec;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background:#c9b89a;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0,rgba(0,0,0,.03) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0,rgba(0,0,0,.03) 1px,transparent 1px,transparent 60px);
+  font-family:'Noto Serif Hebrew',serif;
+  color:var(--ink);
+  min-height:100vh;
+  padding:1.5rem .5rem 4rem;
+}
+
+/* ── LAYOUT ── */
+.shell{
+  max-width:1060px;
+  margin:0 auto;
+  display:flex;
+  gap:0;
+  align-items:flex-start;
+  position:relative;
+}
+
+/* ── NAV ── */
+nav{
+  width:var(--nav-w);
+  flex-shrink:0;
+  background:var(--parch2);
+  border-radius:6px 0 0 6px;
+  border:1.5px solid var(--parch3);
+  border-right:none;
+  position:sticky;
+  top:1.5rem;
+  box-shadow:-3px 4px 18px var(--shadow);
+  overflow:hidden;
+  direction:rtl;
+}
+.nav-title{
+  background:var(--accent);
+  color:#fff;
+  font-family:'Crimson Pro',serif;
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:.6rem 1rem;
+  text-align:center;
+  direction:ltr;
+}
+nav a{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.65rem 1rem;
+  font-family:'Crimson Pro',serif;
+  font-size:.88rem;
+  color:var(--ink2);
+  text-decoration:none;
+  border-bottom:1px solid var(--parch3);
+  transition:background .15s,color .15s;
+  direction:ltr;
+}
+nav a:hover,nav a.active{
+  background:var(--accent);
+  color:#fff;
+}
+nav a .nav-ico{font-size:1rem;width:1.2rem;text-align:center;}
+
+/* ── PAGE ── */
+.page{
+  flex:1;
+  background:var(--parch);
+  border-radius:0 6px 6px 0;
+  box-shadow:4px 4px 30px var(--shadow);
+  overflow:hidden;
+  position:relative;
+  min-width:0;
+}
+.page::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* ── HEADER ── */
+.header{
+  background:var(--parch2);
+  border-bottom:3px double var(--accent);
+  padding:1.8rem 2rem 1.3rem;
+  text-align:center;
+  position:relative;z-index:1;
+}
+.header-ornament{color:var(--gold);font-size:1.2rem;letter-spacing:8px;display:block;margin-bottom:.4rem;}
+.header h1{font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1.2;}
+.header h1 span.fr{
+  display:block;font-family:'Crimson Pro',serif;font-size:1rem;
+  font-weight:400;font-style:italic;color:var(--ink2);margin-top:.3rem;
+}
+.root-badge{
+  display:inline-block;background:var(--accent);color:#fff;
+  font-size:.82rem;padding:.2rem .9rem;border-radius:20px;margin-top:.6rem;letter-spacing:2px;
+}
+.header-meta{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--ink2);margin-top:.5rem;}
+
+/* ── GLOBAL TOOLBAR ── */
+.toolbar{
+  background:var(--parch3);
+  border-bottom:1px solid #d6c8a8;
+  padding:.6rem 1.5rem;
+  display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  position:relative;z-index:1;
+  direction:ltr;
+}
+.btn{
+  background:var(--accent);color:#fff;border:none;border-radius:20px;
+  padding:.3rem 1rem;font-size:.85rem;font-family:'Crimson Pro',serif;
+  cursor:pointer;transition:background .18s,transform .1s;
+  display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;
+}
+.btn:hover{background:var(--gold);color:var(--ink);transform:scale(1.03);}
+.btn:active{transform:scale(.96);}
+.btn.secondary{background:var(--ink2);}
+.btn.secondary:hover{background:var(--ink);}
+.btn.toggle-fr{background:var(--accent2);}
+.btn.toggle-fr:hover{background:#3e4d1e;}
+.speed-select{
+  font-family:'Crimson Pro',serif;font-size:.85rem;
+  border:1px solid var(--parch3);background:var(--parch);
+  color:var(--ink);border-radius:8px;padding:.2rem .5rem;
+}
+.toolbar-label{font-family:'Crimson Pro',serif;font-size:.82rem;color:var(--ink2);}
+
+/* ── CONTENT ── */
+.content{padding:1.5rem 2rem 2rem;position:relative;z-index:1;}
+
+/* ── SECTION ANCHORS ── */
+.sec{padding-top:1rem;scroll-margin-top:80px;}
+
+/* ── SECTION TITLE ── */
+.section-title{
+  font-family:'Crimson Pro',serif;font-size:1rem;font-weight:700;
+  color:var(--accent);letter-spacing:.8px;text-transform:uppercase;
+  border-bottom:1.5px solid var(--parch3);padding-bottom:.3rem;
+  margin:2rem 0 1rem;display:flex;align-items:center;gap:.4rem;
+  direction:ltr;
+}
+
+/* ── PARAGRAPH BLOCKS ── */
+.para-block{
+  margin-bottom:1.5rem;
+  background:rgba(255,255,255,.35);
+  border-radius:6px;
+  border-right:4px solid var(--parch3);
+  padding:.9rem 1.1rem .9rem .9rem;
+}
+.para-block .para-audio-row{
+  display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.3rem;
+}
+.btn-para{
+  background:var(--accent);color:#fff;border:none;border-radius:50%;
+  width:28px;height:28px;font-size:.75rem;cursor:pointer;flex-shrink:0;
+  transition:background .15s,transform .1s;margin-top:.2rem;
+}
+.btn-para:hover{background:var(--gold);color:var(--ink);transform:scale(1.08);}
+.btn-para.playing{background:var(--accent2);}
+
+.para-he{
+  font-family:'Noto Serif Hebrew',serif;font-size:1.08rem;
+  line-height:2.1;color:var(--ink);direction:rtl;flex:1;
+}
+.hl{background:var(--highlight);border-radius:3px;padding:0 2px;}
+
+.para-fr{
+  font-family:'Crimson Pro',serif;font-size:.95rem;font-style:italic;
+  color:var(--ink2);margin-top:.5rem;line-height:1.7;
+  direction:ltr;text-align:left;
+  border-top:1px dashed var(--parch3);padding-top:.45rem;
+  transition:opacity .3s,max-height .3s;
+  overflow:hidden;
+}
+.para-fr.hidden{opacity:0;max-height:0;margin-top:0;padding-top:0;border-top:none;}
+
+/* ── QUOTE ── */
+.quote-block{
+  background:var(--parch2);border-radius:6px;border:1.5px solid var(--parch3);
+  padding:.75rem 1.1rem;margin:.8rem 0;font-weight:600;font-size:1.03rem;
+  line-height:2.1;direction:rtl;color:var(--accent);
+}
+.quote-fr{
+  font-family:'Crimson Pro',serif;font-size:.88rem;font-style:italic;
+  color:var(--ink2);direction:ltr;text-align:left;
+  margin:.2rem 0 0;padding:.3rem .5rem;
+  transition:opacity .3s,max-height .3s;overflow:hidden;
+}
+.quote-fr.hidden{opacity:0;max-height:0;margin:0;padding:0;}
+
+/* ── VOCAB GRID ── */
+.vocab-grid{display:grid;gap:.4rem;}
+.vocab-card{
+  display:grid;grid-template-columns:1.1fr 1fr 1.3fr auto;
+  gap:.4rem;align-items:center;border-radius:5px;
+  padding:.45rem .75rem;font-size:.92rem;transition:box-shadow .15s;
+}
+.vocab-card:hover{box-shadow:0 2px 8px var(--shadow);}
+.vocab-card.verb{background:var(--verb-bg);}
+.vocab-card.noun{background:var(--noun-bg);}
+.vocab-card.adj {background:var(--adj-bg);}
+.vocab-card.link{background:var(--link-bg);}
+.vocab-card.slang{background:var(--slang-bg);}
+.vocab-card.expr{background:var(--expr-bg);}
+.vocab-card.shoresh{background:#f0ece0;border-left:3px solid var(--gold);}
+
+.vhdr{
+  display:grid;grid-template-columns:1.1fr 1fr 1.3fr auto;
+  gap:.4rem;font-family:'Crimson Pro',serif;font-size:.75rem;font-weight:700;
+  color:var(--ink2);text-transform:uppercase;letter-spacing:.5px;
+  padding:.25rem .75rem;border-bottom:1px solid var(--parch3);margin-bottom:.2rem;
+}
+.vocab-he{font-family:'Noto Serif Hebrew',serif;font-size:1.05rem;font-weight:600;direction:rtl;text-align:right;}
+.vocab-root{font-family:'Noto Serif Hebrew',serif;font-size:.83rem;color:var(--accent);direction:rtl;text-align:right;}
+.vocab-fr-cell{font-family:'Crimson Pro',serif;font-style:italic;direction:ltr;text-align:left;transition:opacity .3s;}
+.vocab-fr-cell.hidden{opacity:0;}
+.vocab-type{
+  font-family:'Crimson Pro',serif;font-size:.72rem;font-weight:700;
+  color:var(--ink2);border:1px solid var(--parch3);border-radius:10px;
+  padding:.1rem .45rem;white-space:nowrap;text-align:center;
+}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;gap:.35rem;flex-wrap:wrap;
+  margin-bottom:1rem;border-bottom:2px solid var(--parch3);
+  padding-bottom:.45rem;direction:ltr;
+}
+.tab-btn{
+  font-family:'Crimson Pro',serif;font-size:.85rem;font-weight:600;
+  border:1.5px solid var(--parch3);background:var(--parch2);
+  color:var(--ink2);border-radius:20px;padding:.28rem .85rem;
+  cursor:pointer;transition:all .15s;
+}
+.tab-btn.active,.tab-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ── SHORESH BOXES ── */
+.shoresh-box{
+  border-radius:7px;padding:1.1rem 1.3rem;margin-bottom:1.1rem;
+}
+.shoresh-box.s1{background:rgba(90,110,44,.07);border:1.5px solid var(--accent2);}
+.shoresh-box.s2{background:rgba(139,58,15,.06);border:1.5px solid var(--accent);}
+.shoresh-box-title{
+  font-family:'Crimson Pro',serif;font-weight:700;font-size:.97rem;
+  margin-bottom:.8rem;direction:ltr;text-align:left;
+}
+.s1 .shoresh-box-title{color:var(--accent2);}
+.s2 .shoresh-box-title{color:var(--accent);}
+.vocab-card.s3c{grid-template-columns:1.1fr 1.5fr 1.3fr;}
+.vhdr.s3h{grid-template-columns:1.1fr 1.5fr 1.3fr;}
+
+/* ── RÉCAP TABLE ── */
+.recap-table{width:100%;border-collapse:collapse;font-family:'Crimson Pro',serif;font-size:.9rem;margin-bottom:1.5rem;}
+.recap-table th{background:var(--parch3);padding:.5rem .8rem;border:1px solid #d6c8a8;font-weight:700;color:var(--accent);}
+.recap-table td{padding:.5rem .8rem;border:1px solid #e2d2b0;vertical-align:top;}
+.recap-table tr:nth-child(even) td{background:rgba(255,255,255,.3);}
+.recap-table td.he-cell{font-family:'Noto Serif Hebrew',serif;font-size:1rem;direction:rtl;text-align:right;}
+.recap-table td.fr-cell{direction:ltr;text-align:left;font-style:italic;transition:opacity .3s;}
+.recap-table td.fr-cell.hidden{opacity:0;}
+
+/* ── GAME ── */
+.game-section{
+  background:var(--parch2);border-radius:8px;border:2px solid var(--parch3);
+  padding:1.3rem;margin:1.5rem 0;
+}
+.game-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;}
+.game-title{font-family:'Crimson Pro',serif;font-size:1.05rem;font-weight:700;color:var(--accent);direction:ltr;}
+.game-score-bar{
+  display:flex;align-items:center;gap:.6rem;direction:ltr;
+  font-family:'Crimson Pro',serif;font-size:.88rem;color:var(--ink2);
+}
+.score-num{font-weight:700;font-size:1.05rem;color:var(--accent);}
+.progress-bar-outer{
+  width:120px;height:8px;background:var(--parch3);border-radius:4px;overflow:hidden;
+}
+.progress-bar-inner{height:100%;background:var(--accent2);border-radius:4px;transition:width .4s;}
+
+.game-instr{
+  font-family:'Crimson Pro',serif;font-size:.88rem;color:var(--ink2);
+  font-style:italic;margin-bottom:.8rem;direction:ltr;
+}
+.sentence-counter{
+  font-family:'Crimson Pro',serif;font-size:.82rem;color:var(--ink2);
+  margin-bottom:.4rem;direction:ltr;
+}
+.game-fr-box{
+  background:rgba(255,255,255,.6);border-radius:5px;padding:.65rem .9rem;
+  margin-bottom:.65rem;font-family:'Crimson Pro',serif;font-style:italic;
+  color:var(--ink2);font-size:.93rem;direction:ltr;text-align:left;
+}
+.drop-zone{
+  min-height:52px;background:rgba(255,255,255,.5);
+  border:2px dashed var(--parch3);border-radius:6px;
+  padding:.4rem;display:flex;flex-wrap:wrap;gap:.35rem;
+  align-items:center;margin-bottom:.65rem;direction:rtl;
+  transition:background .18s,border-color .18s;
+}
+.drop-zone.over{background:rgba(201,150,12,.1);border-color:var(--gold);}
+.drop-zone.correct{background:rgba(90,110,44,.09);border-color:var(--accent2);}
+.drop-zone.wrong{background:rgba(139,58,15,.08);border-color:var(--accent);}
+
+.tiles-pool{
+  display:flex;flex-wrap:wrap;gap:.35rem;direction:rtl;margin-bottom:.8rem;
+  min-height:44px;
+}
+.tile{
+  font-family:'Noto Serif Hebrew',serif;font-size:.98rem;
+  background:var(--parch);border:1.5px solid var(--parch3);border-radius:5px;
+  padding:.28rem .65rem;cursor:grab;user-select:none;
+  transition:transform .12s,box-shadow .12s,background .12s,opacity .2s;
+  box-shadow:0 1px 3px var(--shadow);
+}
+.tile:hover{transform:translateY(-2px) scale(1.05);background:var(--highlight);box-shadow:0 3px 8px var(--shadow);}
+.tile:active{cursor:grabbing;transform:scale(.95);}
+.tile.placed{opacity:.3;pointer-events:none;}
+
+.game-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem;}
+.btn-game{
+  font-family:'Crimson Pro',serif;font-size:.88rem;border:none;
+  border-radius:20px;padding:.35rem 1rem;cursor:pointer;
+  transition:background .18s,transform .1s;
+}
+.btn-check{background:var(--accent2);color:#fff;}
+.btn-check:hover{background:#3e4d1e;}
+.btn-reset{background:var(--parch3);color:var(--ink);}
+.btn-reset:hover{background:var(--parch);}
+.btn-next{background:var(--accent);color:#fff;}
+.btn-next:hover{background:var(--gold);color:var(--ink);}
+.btn-reveal{background:var(--ink2);color:#fff;}
+.btn-reveal:hover{background:var(--ink);}
+.btn-game:active{transform:scale(.95);}
+
+.feedback-msg{
+  font-family:'Crimson Pro',serif;font-size:.93rem;min-height:1.3rem;
+  margin-top:.4rem;font-style:italic;padding:.25rem .55rem;
+  border-radius:4px;display:inline-block;direction:ltr;
+}
+.feedback-msg.ok{color:var(--accent2);background:rgba(90,110,44,.09);}
+.feedback-msg.err{color:var(--accent);background:rgba(139,58,15,.09);}
+
+.correct-answer-box{
+  margin-top:.5rem;padding:.5rem .8rem;background:rgba(255,255,255,.6);
+  border-radius:5px;border-right:3px solid var(--accent2);
+  font-family:'Noto Serif Hebrew',serif;font-size:1rem;direction:rtl;
+  color:var(--accent2);display:none;
+}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;font-family:'Crimson Pro',serif;font-size:.8rem;
+  color:var(--ink2);padding:1.2rem;border-top:2px solid var(--parch3);
+  font-style:italic;position:relative;z-index:1;
+}
+
+/* ══ RESPONSIVE ══════════════════════════════════════
+
+   BREAKPOINTS:
+   > 900px   → desktop  : nav latérale sticky
+   601–900px → iPad     : nav latérale compacte (icônes)
+   ≤ 600px   → mobile   : nav drawer slide-in depuis le bas
+
+══════════════════════════════════════════════════ */
+
+/* ── Hamburger button (hidden on desktop) ── */
+#ham-btn{
+  display:none;
+  position:fixed;
+  bottom:1.2rem; right:1.2rem;
+  z-index:1000;
+  width:52px;height:52px;
+  background:var(--accent);
+  color:#fff;
+  border:none;border-radius:50%;
+  font-size:1.4rem;
+  box-shadow:0 4px 16px rgba(44,31,14,.35);
+  cursor:pointer;
+  align-items:center;justify-content:center;
+  transition:background .2s,transform .15s;
+}
+#ham-btn:active{transform:scale(.92);}
+
+/* ── Mobile drawer overlay ── */
+#nav-overlay{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(44,31,14,.45);
+  z-index:900;
+  opacity:0;
+  transition:opacity .25s;
+}
+#nav-overlay.open{opacity:1;}
+
+/* ── Mobile drawer ── */
+#mob-drawer{
+  display:none;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  z-index:950;
+  background:var(--parch2);
+  border-radius:18px 18px 0 0;
+  border-top:3px solid var(--accent);
+  padding:1rem 1rem 2rem;
+  box-shadow:0 -6px 30px rgba(44,31,14,.25);
+  transform:translateY(100%);
+  transition:transform .3s cubic-bezier(.25,.8,.25,1);
+  max-height:75vh;
+  overflow-y:auto;
+}
+#mob-drawer.open{transform:translateY(0);}
+.drawer-handle{
+  width:40px;height:4px;background:var(--parch3);
+  border-radius:2px;margin:0 auto .9rem;
+}
+.drawer-title{
+  font-family:'Crimson Pro',serif;font-weight:700;font-size:.85rem;
+  color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;
+  text-align:center;margin-bottom:.8rem;direction:ltr;
+}
+.drawer-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.5rem;
+}
+.drawer-item{
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  background:var(--parch);border:1.5px solid var(--parch3);
+  border-radius:10px;padding:.6rem .3rem;
+  font-family:'Crimson Pro',serif;font-size:.78rem;font-weight:600;
+  color:var(--ink2);text-decoration:none;text-align:center;
+  transition:background .15s,color .15s;
+  cursor:pointer;
+}
+.drawer-item:active,.drawer-item:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.drawer-item .di-ico{font-size:1.3rem;}
+
+/* ── iPad: compact icon nav ── */
+@media(max-width:900px) and (min-width:601px){
+  :root{--nav-w:58px;}
+  body{padding:1rem .3rem 3rem;}
+  nav .nav-title{font-size:0;padding:.5rem 0;}
+  nav .nav-title::after{content:'📚';font-size:1.1rem;}
+  nav a{padding:.7rem 0;justify-content:center;}
+  nav a span.nav-ico{width:auto;font-size:1.25rem;margin:0;}
+  nav a span:not(.nav-ico){display:none;}
+  .content{padding:1rem 1.2rem;}
+  .header h1{font-size:1.9rem;}
+  .vocab-card{grid-template-columns:1.1fr 1.3fr;}
+  .vhdr{grid-template-columns:1.1fr 1.3fr;}
+  .vocab-type{display:none;}
+  .vocab-root{display:none;}
+  .vocab-card.s3c{grid-template-columns:1fr 1.5fr;}
+  .vhdr.s3h{grid-template-columns:1fr 1.5fr;}
+  .toolbar{padding:.5rem 1rem;gap:.5rem;}
+  .toolbar-label{display:none;}
+  .recap-table{font-size:.82rem;}
+  .recap-table th,.recap-table td{padding:.4rem .5rem;}
+}
+
+/* ── Mobile: ≤ 600px ── */
+@media(max-width:600px){
+  body{padding:.5rem 0 5rem;}
+
+  /* hide sidebar nav, show FAB */
+  nav{display:none!important;}
+  #ham-btn{display:flex;}
+  #mob-drawer{display:block;}
+  #nav-overlay{display:block;}
+
+  .shell{padding:0;}
+  .page{border-radius:0 0 10px 10px;margin:0;}
+
+  /* header */
+  .header{padding:1.2rem 1rem 1rem;}
+  .header h1{font-size:1.6rem;}
+  .header h1 span.fr{font-size:.82rem;}
+  .header-ornament{font-size:1rem;letter-spacing:4px;}
+  .root-badge{font-size:.75rem;}
+  .header-meta{font-size:.75rem;}
+
+  /* toolbar */
+  .toolbar{padding:.5rem .8rem;gap:.4rem;flex-wrap:wrap;}
+  .toolbar-label{display:none;}
+  .btn{font-size:.78rem;padding:.28rem .75rem;}
+  .speed-select{font-size:.78rem;}
+
+  /* content */
+  .content{padding:.9rem .9rem 1.5rem;}
+  .section-title{font-size:.88rem;margin:1.5rem 0 .8rem;}
+
+  /* paragraphs */
+  .para-he{font-size:1rem;line-height:1.95;}
+  .para-fr{font-size:.88rem;}
+  .quote-block{font-size:.95rem;}
+
+  /* vocab — 2-col: hébreu + français seulement */
+  .vocab-card{grid-template-columns:1fr 1fr;}
+  .vhdr{grid-template-columns:1fr 1fr;}
+  .vocab-type{display:none;}
+  .vocab-root{display:none;}
+  .vocab-card.s3c{grid-template-columns:1fr 1fr;}
+  .vhdr.s3h{grid-template-columns:1fr 1fr;}
+
+  /* shoresh boxes */
+  .shoresh-box{padding:.8rem .9rem;}
+
+  /* recap table: hide context column */
+  .recap-table{font-size:.78rem;}
+  .recap-table th:last-child,.recap-table td:last-child{display:none;}
+  .recap-table th,.recap-table td{padding:.35rem .4rem;}
+
+  /* game */
+  .game-section{padding:1rem;}
+  .game-header{flex-direction:column;align-items:flex-start;}
+  .progress-bar-outer{width:80px;}
+  .tile{font-size:.9rem;padding:.25rem .55rem;}
+  .btn-game{font-size:.8rem;padding:.3rem .75rem;}
+  .drop-zone{min-height:46px;}
+
+  /* footer */
+  .footer{font-size:.72rem;padding:.9rem;}
+}
+</style>
+
+<!-- Apple PWA meta -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="מסכן B2">
+<meta name="theme-color" content="#8b3a0f">
+</head>
+<body>
+
+<!-- ══ FAB HAMBURGER (mobile) ══ -->
+<button id="ham-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+
+<!-- ══ OVERLAY ══ -->
+<div id="nav-overlay" onclick="closeDrawer()"></div>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<div id="mob-drawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-title">📚 Navigation</div>
+  <div class="drawer-grid">
+    <a class="drawer-item" href="#sec-texte"   onclick="closeDrawer()"><span class="di-ico">📜</span>Texte</a>
+    <a class="drawer-item" href="#sec-verbs"   onclick="closeDrawer()"><span class="di-ico">🟦</span>Verbes</a>
+    <a class="drawer-item" href="#sec-nouns"   onclick="closeDrawer()"><span class="di-ico">🟩</span>Noms</a>
+    <a class="drawer-item" href="#sec-adjs"    onclick="closeDrawer()"><span class="di-ico">🟧</span>Adjectifs</a>
+    <a class="drawer-item" href="#sec-links"   onclick="closeDrawer()"><span class="di-ico">🟪</span>Liaisons</a>
+    <a class="drawer-item" href="#sec-slang"   onclick="closeDrawer()"><span class="di-ico">🟥</span>Slang</a>
+    <a class="drawer-item" href="#sec-shoresh" onclick="closeDrawer()"><span class="di-ico">🔬</span>Synthèse</a>
+    <a class="drawer-item" href="#sec-recap"   onclick="closeDrawer()"><span class="di-ico">🗺️</span>Récap.</a>
+    <a class="drawer-item" href="#sec-jeu"     onclick="closeDrawer()"><span class="di-ico">🧩</span>Jeu</a>
+  </div>
+</div>
+
+<div class="shell">
+
+<!-- ══ NAV ══ -->
+<nav id="main-nav">
+  <div class="nav-title">📚 Navigation</div>
+  <a href="#sec-texte" class="active" onclick="setActive(this)"><span class="nav-ico">📜</span> Texte intégral</a>
+  <a href="#sec-verbs"  onclick="setActive(this)"><span class="nav-ico">🟦</span> Verbes</a>
+  <a href="#sec-nouns"  onclick="setActive(this)"><span class="nav-ico">🟩</span> Noms</a>
+  <a href="#sec-adjs"   onclick="setActive(this)"><span class="nav-ico">🟧</span> Adjectifs</a>
+  <a href="#sec-links"  onclick="setActive(this)"><span class="nav-ico">🟪</span> Liaisons</a>
+  <a href="#sec-slang"  onclick="setActive(this)"><span class="nav-ico">🟥</span> Slang &amp; Expr.</a>
+  <a href="#sec-shoresh" onclick="setActive(this)"><span class="nav-ico">🔬</span> Synthèse שורש</a>
+  <a href="#sec-recap"  onclick="setActive(this)"><span class="nav-ico">🗺️</span> Récap. étymol.</a>
+  <a href="#sec-jeu"    onclick="setActive(this)"><span class="nav-ico">🧩</span> Jeu de tuiles</a>
+</nav>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-ornament">❧ ✦ ❧</span>
+  <h1>מסכן · מסכנות
+    <span class="fr">Des entrepôts d'Akkad aux banlieues de Paris · Fiche pédagogique B2</span>
+  </h1>
+  <div class="root-badge">שורש : ס.כ.ן</div>
+  <div class="header-meta">Niveau B2 · Hébreu sans nikoud · Mots de vocabulaire surlignés en jaune</div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <button class="btn" onclick="speakAll()" id="btn-play-all">▶ Tout écouter</button>
+  <button class="btn secondary" onclick="stopAll()" id="btn-stop">■ Stop</button>
+  <span class="toolbar-label">Vitesse :</span>
+  <select class="speed-select" id="speed-select">
+    <option value="0.65">Lente</option>
+    <option value="0.85" selected>Normale</option>
+    <option value="1.1">Rapide</option>
+  </select>
+  <button class="btn toggle-fr" id="btn-toggle-fr" onclick="toggleFrench()">👁 Cacher le français</button>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1 — TEXTE INTÉGRAL
+═══════════════════════════════════════════════ -->
+<div class="sec" id="sec-texte">
+<div class="section-title"><span>📜</span> הטקסט המלא · Le texte intégral</div>
+
+<!-- Intro -->
+<div class="para-block" data-pid="0">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(0,this)" title="Écouter">▶</button>
+    <div class="para-he">המסע המופלא של המילה &quot;מסכן&quot; — מסיפורי התנ&quot;ך ועד לטיקטוק של <span class="hl">פרברי</span> פריז. תחזיקו חזק, זה הולך להיות מסע בין-יבשתי של 4,000 שנה.</div>
+  </div>
+  <div class="para-fr">Le voyage fascinant du mot « miskén » — des récits bibliques jusqu'au TikTok des banlieues parisiennes. Accrochez-vous, il s'agit d'un voyage intercontinental de 4 000 ans.</div>
+</div>
+
+<!-- Station 1 -->
+<div class="section-title" style="font-size:.9rem">🏗️ התחנה הראשונה : מצרים, אכד והמחסן המלכותי</div>
+
+<div class="quote-block">
+  וַיָּשִׂימוּ עָלָיו שָׂרֵי מִסִּים לְמַעַן עַנֹּתוֹ בְּסִבְלֹתָם וַיִּבֶן עָרֵי <span class="hl">מִסְכְּנוֹת</span> לְפַרְעֹה אֶת פִּתֹם וְאֶת רַעַמְסֵס.
+  <div class="quote-fr">Ils leur imposèrent des chefs de corvée et les accablèrent de travaux forcés ; ils bâtirent pour Pharaon les villes-entrepôts de Pithom et de Ramsès. (Exode 1:11)</div>
+</div>
+
+<div class="para-block" data-pid="1">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(1,this)" title="Écouter">▶</button>
+    <div class="para-he">הכל מתחיל בטעות אופטית. בתורה כתוב שבני ישראל בנו לפרעה &quot;ערי <span class="hl">מסכנות</span>&quot;. אנחנו, המודרניים, מיד <span class="hl">מדמיינים</span> עבדים עם דמעות בעיניים בונים ערי &quot;סבל&quot;, אבל האמת היא <span class="hl">לוגיסטיקה משעממת</span>. המילה מגיעה מהאכדית (<em>Maskantu</em>), שפירושה פשוט <span class="hl">מחסן</span>. בני ישראל היו למעשה עובדי <span class="hl">מחסן</span> (אמזון של העת העתיקה), והם הקימו מרכזי <span class="hl">הפצה</span> לתבואה.</div>
+  </div>
+  <div class="para-fr">Tout commence par une erreur d'optique. La Torah dit que les fils d'Israël ont construit pour Pharaon des « villes-entrepôts ». Nous, les modernes, imaginons aussitôt des esclaves en larmes bâtissant des villes de labeur — mais la réalité est d'une logistique ennuyeuse. Le mot vient de l'akkadien (<em>Maskantu</em>), qui signifie simplement entrepôt. Les fils d'Israël étaient des magasiniers (l'Amazon de l'Antiquité), construisant des centres de distribution pour les céréales.</div>
+</div>
+
+<div class="para-block" data-pid="2">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(2,this)" title="Écouter">▶</button>
+    <div class="para-he">קצת לפני כן בבבל, חוקי <span class="hl">חמורבי</span> מדברים על ה-<em>Mushkenu</em>. הוא לא היה &quot;<span class="hl">מסכן</span>&quot; במובן המרחם של היום, אלא סוג של &quot;אזרח סוג ב'&quot; — לא <span class="hl">אציל</span> אבל גם לא <span class="hl">עבד</span>. מישהו שתלוי במערכת המדינתית.</div>
+  </div>
+  <div class="para-fr">Un peu avant, en Babylonie, les lois d'Hammurabi parlent du <em>Mushkenu</em>. Il n'était pas « miskén » au sens apitoyé d'aujourd'hui, mais une sorte de « citoyen de second rang » — ni noble, ni esclave. Quelqu'un de dépendant du système étatique.</div>
+</div>
+
+<!-- Station 2 -->
+<div class="section-title" style="font-size:.9rem">📜 התחנה השנייה : המהפך החברתי (מניהול לדיכאון)</div>
+
+<div class="para-block" data-pid="3">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(3,this)" title="Écouter">▶</button>
+    <div class="para-he">איך הפך ה<span class="hl">מנהל</span> (ה<span class="hl">סוכן</span>) ל<span class="hl">מסכן</span>? השפה <span class="hl">התגלגלה</span>.</div>
+  </div>
+  <div class="para-fr">Comment le gestionnaire (l'agent) est-il devenu un malheureux ? La langue a évolué.</div>
+</div>
+
+<div class="para-block" data-pid="4">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(4,this)" title="Écouter">▶</button>
+    <div class="para-he">בספר <span class="hl">משלי</span> : מופיעה ה<span class="hl">סכין</span> — כלי <span class="hl">חיתוך</span> חד וקר. בספר <span class="hl">קהלת</span> : פתאום מופיע ה&quot;ילד <span class="hl">מסכן</span> וחכם&quot;. כאן המילה כבר לא קשורה ל<span class="hl">מחסנים</span>, אלא ל<span class="hl">עוני</span>.</div>
+  </div>
+  <div class="para-fr">Dans les Proverbes : apparaît le couteau — un outil tranchant et froid. Dans l'Ecclésiaste : surgit soudain « l'enfant pauvre et sage ». Là, le mot n'est plus lié aux entrepôts, mais à la pauvreté.</div>
+</div>
+
+<div class="quote-block">
+  <button class="btn-para" onclick="speakText('טוֹב יֶלֶד מִסְכֵּן וְחָכָם מִמֶּלֶךְ זָקֵן וּכְסִיל',this)" style="float:left;margin-left:.5rem">▶</button>
+  טוֹב יֶלֶד <span class="hl">מִסְכֵּן</span> וְחָכָם מִמֶּלֶךְ זָקֵן וּכְסִיל אֲשֶׁר לֹא יָדַע לְהִזָּהֵר עוֹד. <em style="font-size:.8rem;font-weight:400">(קהלת ד:יג)</em>
+  <div class="quote-fr">Mieux vaut un enfant pauvre et sage qu'un roi vieux et sot qui ne sait plus écouter les conseils. (Ecclésiaste 4:13)</div>
+</div>
+
+<div class="para-block" data-pid="5">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(5,this)" title="Écouter">▶</button>
+    <div class="para-he">בספר בן סירא : כאן זה כבר רשמי. ה&quot;<span class="hl">מסכן</span>&quot; הוא ה<span class="hl">עני</span> ה<span class="hl">מרוד</span> שעומד מול ה<span class="hl">עשיר</span>. השורש ס.כ.ן עבר &quot;<span class="hl">הפרטה</span>&quot; — מניהול נכסי המלך לתיאור אדם שאין לו נכסים בכלל.</div>
+  </div>
+  <div class="para-fr">Dans Ben Sirah : là, c'est officiel. Le « miskén » est le pauvre misérable qui se tient face au riche. La racine S.K.N a été « privatisée » — de la gestion des biens du roi à la description d'un homme qui n'a aucun bien.</div>
+</div>
+
+<div class="quote-block">
+  <button class="btn-para" onclick="speakText('טוֹב מִסְכֵּן וְחַי בְּעַצְמוֹ',this)" style="float:left;margin-left:.5rem">▶</button>
+  טוֹב <span class="hl">מִסְכֵּן</span> וְחַי בְּעַצְמוֹ, מֵ<span class="hl">עָשִׁיר</span> וְנֶגַע בִּבְשָׂרוֹ. <em style="font-size:.8rem;font-weight:400">(בן סירא ל:יד)</em>
+  <div class="quote-fr">Mieux vaut un pauvre qui jouit de sa santé, qu'un riche atteint dans sa chair. (Ben Sirah 30:14)</div>
+</div>
+
+<!-- Station 3 -->
+<div class="section-title" style="font-size:.9rem">📐 התחנה השלישית : מיתוס הפירמידות (הטלפון השבור הגדול)</div>
+
+<div class="para-block" data-pid="6">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(6,this)" title="Écouter">▶</button>
+    <div class="para-he">כאן נכנס ה<span class="hl">בלבול</span> ה<span class="hl">היסטורי</span>. איך הגענו מלבני בוץ ב<span class="hl">מחסנים</span> ל<span class="hl">פירמידות</span> בגיזה? יוסף בן מתתיהו (<span class="hl">פלביוס</span>) רצה <span class="hl">להשוויץ</span> בפני הרומאים ואמר: &quot;היהודים בנו פירמידות!&quot;. זה נשמע הרבה יותר <span class="hl">מרשים</span> ממחסן תבואה.</div>
+  </div>
+  <div class="para-fr">Ici s'invite la confusion historique. Comment sommes-nous passés des briques d'argile dans des entrepôts aux pyramides de Gizeh ? Flavius Josèphe voulait impressionner les Romains et déclara : « Les Juifs ont construit les pyramides ! ». Cela sonne bien mieux qu'un grenier à grain.</div>
+</div>
+
+<div class="para-block" data-pid="7">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(7,this)" title="Écouter">▶</button>
+    <div class="para-he">אגריה וגרגוריוס מטור : ה<span class="hl">צליינים</span> הנוצרים ראו את הפירמידות ואמרו : &quot;וואו, אלה בטח ה<span class="hl">ממגורות</span> (המחסנים) של יוסף!&quot;. אל-טברי : ה<span class="hl">פרשן</span> המוסלמי <span class="hl">קיבע</span> את ה<span class="hl">תפיסה</span> שפרעה בנה מגדלי ענק (פירמידות) כדי להילחם באלוהי משה. התוצאה : <span class="hl">סלט היסטורי</span> שבו בני ישראל בנו את מה שנבנה בכלל 1,000 שנה לפניהם.</div>
+  </div>
+  <div class="para-fr">Grégoire de Tours : les pèlerins chrétiens virent les pyramides et s'écrièrent : « Sûrement les greniers de Joseph ! ». Al-Tabari : le commentateur musulman fixa la conception que Pharaon aurait construit d'immenses tours pour combattre le Dieu de Moïse. Résultat : une salade historique où les fils d'Israël auraient bâti ce qui fut érigé 1 000 ans avant eux.</div>
+</div>
+
+<!-- Station 4 -->
+<div class="section-title" style="font-size:.9rem">🌍 התחנה הרביעית : הטיול לאירופה (וקטנוניות ספרדית)</div>
+
+<div class="para-block" data-pid="8">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(8,this)" title="Écouter">▶</button>
+    <div class="para-he">המילה &quot;<span class="hl">מסכין</span>&quot; הערבית החלה <span class="hl">לנדוד</span> צפונה עם ה<span class="hl">סוחרים</span>. באיטליה : הפכה ל-<em>Meschino</em> (<span class="hl">עלוב</span>/קטן). בספרד : הפכה ל-<em>Mezquino</em>. שם הם לקחו את זה קשה — זה לא רק <span class="hl">עני</span>, זה גם אדם <span class="hl">נבל</span> ו<span class="hl">קמצן</span>. בצרפת (הסיבוב הראשון) : המילה <em>Mesquin</em> נכנסה לשפה הרשמית במאה ה-14 כדי לתאר אדם <span class="hl">קטנוני</span> וצר <span class="hl">אופק</span>.</div>
+  </div>
+  <div class="para-fr">Le mot arabe « miskine » a commencé à migrer vers le nord avec les marchands. En Italie : <em>Meschino</em> (minable/petit). En Espagne : <em>Mezquino</em> — pas seulement pauvre, mais aussi vil et avare. En France (premier passage) : <em>mesquin</em> entre dans la langue au XIVe siècle pour décrire quelqu'un de petit esprit.</div>
+</div>
+
+<!-- Station 5 -->
+<div class="section-title" style="font-size:.9rem">🎧 התחנה האחרונה : הסלנג של פריז (Miskine !)</div>
+
+<div class="para-block" data-pid="9">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(9,this)" title="Écouter">▶</button>
+    <div class="para-he">דילוג מהיר למאה ה-21. המילה חוזרת לצרפת לסיבוב שני, הפעם עם ה<span class="hl">מהגרים</span> מצפון אפריקה. ב<span class="hl">פרברי</span> פריז (ה-<em>Banlieue</em>), אם מישהו נפל בשלולית או נפרד מחברה שלו, כולם יצעקו לו : &quot;<em>Oh, miskine</em> !&quot;.</div>
+  </div>
+  <div class="para-fr">Saut rapide au XXIe siècle. Le mot revient en France pour un deuxième tour, cette fois avec les immigrants d'Afrique du Nord. Dans les banlieues parisiennes, si quelqu'un tombe dans une flaque ou se fait plaquer, tout le monde lui crie : « Oh, miskine ! ».</div>
+</div>
+
+<div class="para-block" data-pid="10">
+  <div class="para-audio-row">
+    <button class="btn-para" onclick="speakPara(10,this)" title="Écouter">▶</button>
+    <div class="para-he">זו <span class="hl">סגירת מעגל</span> מטורפת : מילה שהתחילה ב<span class="hl">מחסני</span> אכד, עברה ב<span class="hl">פירמידות</span> של מצרים, הפכה ל<span class="hl">עוני</span> אצל חז&quot;ל, נהייתה <span class="hl">קמצנות</span> בספרד, וחזרה להיות <span class="hl">רחמים</span> (בסטייל) ברחובות פריז ותל אביב. מה שמשאיר אותנו עם ה<span class="hl">מסקנה</span> החותכת — לא בני ישראל בנו את הפירמידות במצרים, אלו כמובן היו החייזרים. 👽</div>
+  </div>
+  <div class="para-fr">C'est une boucle bouclée délirante : un mot parti des entrepôts d'Akkad, passé par les pyramides d'Égypte, devenu pauvreté chez les Sages, avarice en Espagne, et revenu à la pitié (avec style) dans les rues de Paris et Tel Aviv. Ce qui nous laisse avec la conclusion définitive — ce ne sont pas les fils d'Israël qui ont construit les pyramides, c'était évidemment les extraterrestres. 👽</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTIONS VOCABULAIRE
+═══════════════════════════════════════════════ -->
+
+<!-- VERBES -->
+<div class="sec" id="sec-verbs">
+<div class="section-title"><span>🟦</span> פעלים · Verbes (avec racine et binyan)</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>שורש / בניין</div><div>Traduction</div><div>Type</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לנדוד</div><div class="vocab-root">נ.ד.ד · פָּעַל</div><div class="vocab-fr-cell">migrer, errer</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להשוויץ</div><div class="vocab-root">ש.ו.צ · הִפְעִיל</div><div class="vocab-fr-cell">frimer, se vanter</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לקבע</div><div class="vocab-root">ק.ב.ע · פִּיעֵל</div><div class="vocab-fr-cell">figer, ancrer</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להתגלגל</div><div class="vocab-root">ג.ל.ל · הִתְפַּעֵל</div><div class="vocab-fr-cell">évoluer, rouler</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לדמיין</div><div class="vocab-root">ד.מ.י · פִּיעֵל</div><div class="vocab-fr-cell">imaginer</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לחדור</div><div class="vocab-root">ח.ד.ר · פָּעַל</div><div class="vocab-fr-cell">pénétrer, s'infiltrer</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להיות תלוי</div><div class="vocab-root">ת.ל.י · קַל</div><div class="vocab-fr-cell">dépendre (de)</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לבנות</div><div class="vocab-root">ב.נ.ה · פָּעַל</div><div class="vocab-fr-cell">construire, bâtir</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להפוך</div><div class="vocab-root">ה.פ.כ · פָּעַל</div><div class="vocab-fr-cell">devenir, se transformer</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לצעוק</div><div class="vocab-root">צ.ע.ק · פָּעַל</div><div class="vocab-fr-cell">crier</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לאגור</div><div class="vocab-root">א.ג.ר · פָּעַל</div><div class="vocab-fr-cell">stocker, amasser</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">לקיים</div><div class="vocab-root">ק.י.מ · פִּיעֵל</div><div class="vocab-fr-cell">établir, maintenir</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">הסכין (עם)</div><div class="vocab-root">ס.כ.נ · הִפְעִיל</div><div class="vocab-fr-cell">s'adapter à, s'habituer à</div><div class="vocab-type">verbe</div></div>
+  <div class="vocab-card verb"><div class="vocab-he hl">להציב / להשכין</div><div class="vocab-root">י.צ.ב / ש.כ.נ · הִפְעִיל</div><div class="vocab-fr-cell">placer, installer (akkadien : sakānu)</div><div class="vocab-type">verbe</div></div>
+</div>
+</div>
+
+<!-- NOMS -->
+<div class="sec" id="sec-nouns">
+<div class="section-title"><span>🟩</span> שמות עצם · Noms</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>שורש</div><div>Traduction</div><div>Type</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">מחסן / מסכנה</div><div class="vocab-root">מ.כ.ס / אכדית</div><div class="vocab-fr-cell">entrepôt (akkadien : maskantu)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">מסכן / מסכנת</div><div class="vocab-root">ס.כ.נ</div><div class="vocab-fr-cell">pauvre, malheureux/euse</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">סוכן / סוכנת</div><div class="vocab-root">ס.כ.נ</div><div class="vocab-fr-cell">agent(e), intendant(e) biblique</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">סוכנות</div><div class="vocab-root">ס.כ.נ</div><div class="vocab-fr-cell">agence (hébreu moderne)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">סכין</div><div class="vocab-root">ס.כ.נ</div><div class="vocab-fr-cell">couteau (Proverbes)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">סכנה</div><div class="vocab-root">ס.כ.נ</div><div class="vocab-fr-cell">danger (Mishna et Talmud)</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">פרבר (ז"ר : פרברים)</div><div class="vocab-root">—</div><div class="vocab-fr-cell">banlieue, faubourg</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">אציל</div><div class="vocab-root">א.צ.ל</div><div class="vocab-fr-cell">noble, aristocrate</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">עבד</div><div class="vocab-root">ע.ב.ד</div><div class="vocab-fr-cell">esclave, serviteur</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">עוני</div><div class="vocab-root">ע.נ.י</div><div class="vocab-fr-cell">pauvreté, indigence</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">הפצה</div><div class="vocab-root">פ.ו.צ</div><div class="vocab-fr-cell">distribution, diffusion</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">תבואה</div><div class="vocab-root">ב.ו.א</div><div class="vocab-fr-cell">céréales, moisson</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">בלבול</div><div class="vocab-root">ב.ל.ל</div><div class="vocab-fr-cell">confusion, désordre</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">פרשן</div><div class="vocab-root">פ.ר.ש</div><div class="vocab-fr-cell">commentateur, exégète</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">סוחר</div><div class="vocab-root">ס.ח.ר</div><div class="vocab-fr-cell">marchand, commerçant</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">מהגר</div><div class="vocab-root">ה.ג.ר</div><div class="vocab-fr-cell">immigrant, migrant</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">ממגורה</div><div class="vocab-root">מ.ג.ר</div><div class="vocab-fr-cell">grenier à grain, silo</div><div class="vocab-type">nom</div></div>
+  <div class="vocab-card noun"><div class="vocab-he hl">צליין</div><div class="vocab-root">צ.ל.י</div><div class="vocab-fr-cell">pèlerin (croisé)</div><div class="vocab-type">nom</div></div>
+</div>
+</div>
+
+<!-- ADJECTIFS -->
+<div class="sec" id="sec-adjs">
+<div class="section-title"><span>🟧</span> שמות תואר · Adjectifs</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>שורש</div><div>Traduction</div><div>Type</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מסכן / עלוב</div><div class="vocab-root">ס.כ.נ / ע.ל.ב</div><div class="vocab-fr-cell">pauvre, minable, pitoyable</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">קטנוני</div><div class="vocab-root">ק.ט.נ</div><div class="vocab-fr-cell">mesquin, petit esprit</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מרשים</div><div class="vocab-root">ר.ש.מ · מַפְעִיל</div><div class="vocab-fr-cell">impressionnant</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">קמצן / קמצנות</div><div class="vocab-root">ק.מ.צ</div><div class="vocab-fr-cell">avare / avarice</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">נבל</div><div class="vocab-root">נ.ב.ל</div><div class="vocab-fr-cell">vil, ignoble, méprisable</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">משעמם</div><div class="vocab-root">ש.ע.מ · מְפֻעָּל</div><div class="vocab-fr-cell">ennuyeux</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מרתק</div><div class="vocab-root">ר.ת.ק · מְפֻעָּל</div><div class="vocab-fr-cell">fascinant, captivant</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מופלא</div><div class="vocab-root">פ.ל.א · מְפֻעָּל</div><div class="vocab-fr-cell">merveilleux, étonnant</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מסוכן</div><div class="vocab-root">ס.כ.נ · מְפֻעָּל</div><div class="vocab-fr-cell">dangereux</div><div class="vocab-type">adj.</div></div>
+  <div class="vocab-card adj"><div class="vocab-he hl">מרוד</div><div class="vocab-root">מ.ר.ד</div><div class="vocab-fr-cell">misérable, abject</div><div class="vocab-type">adj.</div></div>
+</div>
+</div>
+
+<!-- LIAISONS -->
+<div class="sec" id="sec-links">
+<div class="section-title"><span>🟪</span> מילות קישור · Mots de liaison</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>עברית</div><div>—</div><div>Traduction + usage</div><div>Type</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">כאן</div><div class="vocab-root">—</div><div class="vocab-fr-cell">ici ; ici = à ce stade (temporel)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">פתאום</div><div class="vocab-root">—</div><div class="vocab-fr-cell">soudain, tout à coup</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">אלא</div><div class="vocab-root">—</div><div class="vocab-fr-cell">mais plutôt, sinon (opposition forte)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">למעשה</div><div class="vocab-root">—</div><div class="vocab-fr-cell">en fait, en réalité</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">קצת לפני כן</div><div class="vocab-root">—</div><div class="vocab-fr-cell">un peu avant cela</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">עם הזמן</div><div class="vocab-root">—</div><div class="vocab-fr-cell">avec le temps</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">כלומר</div><div class="vocab-root">—</div><div class="vocab-fr-cell">c'est-à-dire, autrement dit</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">בכלל</div><div class="vocab-root">—</div><div class="vocab-fr-cell">en général ; du tout (négatif)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">לעומת זאת</div><div class="vocab-root">—</div><div class="vocab-fr-cell">en revanche, par contre</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">כדי ש-</div><div class="vocab-root">—</div><div class="vocab-fr-cell">afin de / que (but)</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">מאידך</div><div class="vocab-root">—</div><div class="vocab-fr-cell">d'un autre côté</div><div class="vocab-type">liaison</div></div>
+  <div class="vocab-card link"><div class="vocab-he hl">הפעם</div><div class="vocab-root">—</div><div class="vocab-fr-cell">cette fois, ce coup-ci</div><div class="vocab-type">liaison</div></div>
+</div>
+</div>
+
+<!-- SLANG + EXPR -->
+<div class="sec" id="sec-slang">
+<div class="section-title"><span>🟥</span> סלנג וביטויים · Slang et expressions idiomatiques</div>
+<div class="vocab-grid">
+  <div class="vhdr"><div>ביטוי</div><div>מקור</div><div>Sens + usage</div><div>Type</div></div>
+  <div class="vocab-card slang"><div class="vocab-he hl">Oh, miskine !</div><div class="vocab-root">ערבית-צרפתית · בנלייה</div><div class="vocab-fr-cell">Oh le pauvre ! (pitié affectueuse et ironique)</div><div class="vocab-type">slang</div></div>
+  <div class="vocab-card slang"><div class="vocab-he hl">להשוויץ</div><div class="vocab-root">ש.ו.צ · עגה</div><div class="vocab-fr-cell">frimer, épater la galerie, crâner</div><div class="vocab-type">slang</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">תחזיקו חזק !</div><div class="vocab-root">—</div><div class="vocab-fr-cell">Accrochez-vous ! Tenez bien ! (annonce narrative)</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">סלט היסטורי</div><div class="vocab-root">—</div><div class="vocab-fr-cell">un vrai bazar historique ; confusion totale</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">סגירת מעגל</div><div class="vocab-root">—</div><div class="vocab-fr-cell">boucler la boucle ; retour au point de départ</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">הטלפון השבור</div><div class="vocab-root">—</div><div class="vocab-fr-cell">le téléphone arabe ; transmission déformée</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">לקחת את זה קשה</div><div class="vocab-root">—</div><div class="vocab-fr-cell">le prendre mal / au sérieux</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">צר אופק</div><div class="vocab-root">—</div><div class="vocab-fr-cell">esprit étroit, borné (lit. : horizon étroit)</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">אמזון של העת העתיקה</div><div class="vocab-root">—</div><div class="vocab-fr-cell">l'Amazon de l'Antiquité (humour anachronique)</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">המסקנה החותכת</div><div class="vocab-root">—</div><div class="vocab-fr-cell">la conclusion définitive / tranchante (souvent ironique)</div><div class="vocab-type">expr.</div></div>
+  <div class="vocab-card expr"><div class="vocab-he hl">עבר הפרטה</div><div class="vocab-root">—</div><div class="vocab-fr-cell">a été « privatisé » (usage métaphorique)</div><div class="vocab-type">expr.</div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SYNTHÈSE DU SHORESH
+═══════════════════════════════════════════════ -->
+<div class="sec" id="sec-shoresh">
+<div class="section-title"><span>🔬</span> סיכום שורש ס.כ.ן · Synthèse des deux racines</div>
+
+<!-- Shoresh 1 -->
+<div class="shoresh-box s1">
+  <div class="shoresh-box-title">① שורש ס.כ.ן — Sens 1 : gestion, stockage, adaptation</div>
+  <div class="para-block" data-pid="11" style="margin-bottom:.8rem">
+    <div class="para-audio-row">
+      <button class="btn-para" onclick="speakPara(11,this)">▶</button>
+      <div class="para-he">שורש זה מגיע מהעולם השמי הקדום (אכדית ואוגריתית) ועוסק בסידור, תועלת והעמדת דברים על מכונם.</div>
+    </div>
+    <div class="para-fr">Cette racine vient du monde sémitique ancien (akkadien et ougaritique) et traite de l'organisation, de l'utilité et de la mise en place des choses.</div>
+  </div>
+  <div class="vocab-grid">
+    <div class="vhdr s3h"><div>מילה</div><div>מקור / הסבר</div><div>Français</div></div>
+    <div class="vocab-card noun s3c"><div class="vocab-he hl">מסכנה / ערי מסכנות</div><div class="vocab-root">אכדית: Maskantu — מחסן / פיקדון</div><div class="vocab-fr-cell">entrepôt / villes-entrepôts</div></div>
+    <div class="vocab-card verb s3c"><div class="vocab-he hl">להציב / להשכין</div><div class="vocab-root">אכדית: Sakānu — להציב, להשכין</div><div class="vocab-fr-cell">placer, établir, installer</div></div>
+    <div class="vocab-card noun s3c"><div class="vocab-he hl">סוכן / סוכנת</div><div class="vocab-root">מקרא: מנהל משק הבית (שבנא, אבישג השונמית)</div><div class="vocab-fr-cell">agent(e), intendant(e)</div></div>
+    <div class="vocab-card noun s3c"><div class="vocab-he hl">סוכנות</div><div class="vocab-root">המשכיות ישירה של ה"סוכן" המקראי</div><div class="vocab-fr-cell">agence (hébreu moderne)</div></div>
+    <div class="vocab-card verb s3c"><div class="vocab-he hl">הסכין עם המצב</div><div class="vocab-root">הסתגל, התרגל — להביא לידי סדר והתאמה</div><div class="vocab-fr-cell">s'adapter à la situation, s'y faire</div></div>
+  </div>
+</div>
+
+<!-- Shoresh 2 -->
+<div class="shoresh-box s2">
+  <div class="shoresh-box-title">② שורש ס.כ.ן — Sens 2 : coupure, danger, pauvreté</div>
+  <div class="para-block" data-pid="12" style="margin-bottom:.8rem">
+    <div class="para-audio-row">
+      <button class="btn-para" onclick="speakPara(12,this)">▶</button>
+      <div class="para-he">שורש זה התפתח מאוחר יותר או הגיע ממקורות שמיים אחרים (כמו ערבית) ועוסק בפגיעה פיזית או במצב של חוסר אונים.</div>
+    </div>
+    <div class="para-fr">Cette racine s'est développée plus tard, ou vient d'autres sources sémitiques (comme l'arabe), et traite de blessures physiques ou d'états d'impuissance.</div>
+  </div>
+  <div class="vocab-grid">
+    <div class="vhdr s3h"><div>מילה</div><div>מקור / הסבר</div><div>Français</div></div>
+    <div class="vocab-card noun s3c"><div class="vocab-he hl">סכין</div><div class="vocab-root">מקראי (משלי) — שורש שמי של חיתוך</div><div class="vocab-fr-cell">couteau</div></div>
+    <div class="vocab-card noun s3c"><div class="vocab-he hl">סכנה / מסוכן</div><div class="vocab-root">לא במקרא ! חדרו בתקופת המשנה והתלמוד</div><div class="vocab-fr-cell">danger / dangereux</div></div>
+    <div class="vocab-card noun s3c"><div class="vocab-he hl">מסכן (עני)</div><div class="vocab-root">ערבית: Miskīn · ארמית: מסכנא — עני ודל</div><div class="vocab-fr-cell">pauvre, indigent</div></div>
+    <div class="vocab-card noun s3c"><div class="vocab-he hl">מושכנו (אכדית)</div><div class="vocab-root">Mushkenu — תלוי בחסד המלך ; לא עבד, לא אציל</div><div class="vocab-fr-cell">sujet dépendant (rang intermédiaire)</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     RÉCAP ÉTYMOLOGIQUE
+═══════════════════════════════════════════════ -->
+<div class="sec" id="sec-recap">
+<div class="section-title"><span>🗺️</span> מסע השורש · Récapitulatif étymologique</div>
+<table class="recap-table">
+  <thead>
+    <tr>
+      <th style="direction:ltr">Langue / époque</th>
+      <th style="direction:rtl">מילה / צורה</th>
+      <th style="direction:ltr">Sens</th>
+      <th style="direction:ltr">Contexte</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="direction:ltr">Akkadien (~2000 av.)</td>
+      <td class="he-cell">מסכנה / Maskantu</td>
+      <td class="fr-cell">entrepôt, dépôt</td>
+      <td class="fr-cell">logistique royale</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Akkadien / Babylone</td>
+      <td class="he-cell">מושכנו / Mushkenu</td>
+      <td class="fr-cell">sujet dépendant</td>
+      <td class="fr-cell">rang social intermédiaire</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Hébreu biblique (Torah)</td>
+      <td class="he-cell">ערי מסכנות</td>
+      <td class="fr-cell">villes-entrepôts</td>
+      <td class="fr-cell">Exode 1:11</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Hébreu biblique (Proverbes)</td>
+      <td class="he-cell">סכין</td>
+      <td class="fr-cell">couteau</td>
+      <td class="fr-cell">outil tranchant</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Hébreu biblique (Qohéleth)</td>
+      <td class="he-cell">ילד מסכן</td>
+      <td class="fr-cell">enfant pauvre</td>
+      <td class="fr-cell">premier sens de pauvreté</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Hébreu biblique (Ben Sirah)</td>
+      <td class="he-cell">מסכן ← עני מרוד</td>
+      <td class="fr-cell">pauvre misérable</td>
+      <td class="fr-cell">sens social fixé</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Mishna / Talmud</td>
+      <td class="he-cell">סכנה / מסוכן</td>
+      <td class="fr-cell">danger / dangereux</td>
+      <td class="fr-cell">absent du texte biblique !</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Arabe classique</td>
+      <td class="he-cell">مسكين / Miskīn</td>
+      <td class="fr-cell">pauvre, indigent</td>
+      <td class="fr-cell">Coran, langue littéraire</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Italien médiéval</td>
+      <td class="he-cell">Meschino</td>
+      <td class="fr-cell">minable, chétif</td>
+      <td class="fr-cell">via marchands arabes</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Espagnol médiéval</td>
+      <td class="he-cell">Mezquino</td>
+      <td class="fr-cell">vil, avare, mesquin</td>
+      <td class="fr-cell">connotation morale négative</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Français (XIVe s.)</td>
+      <td class="he-cell">Mesquin</td>
+      <td class="fr-cell">petit esprit, borné</td>
+      <td class="fr-cell">langue officielle</td>
+    </tr>
+    <tr>
+      <td style="direction:ltr">Français / banlieue (XXIe s.)</td>
+      <td class="he-cell">Miskine !</td>
+      <td class="fr-cell">le pauvre ! (pitié affectueuse)</td>
+      <td class="fr-cell">retour via diaspora maghrébine</td>
+    </tr>
+  </tbody>
+</table>
+</div><!-- end sec-recap -->
+</div><!-- end sec-shoresh -->
+
+<!-- ═══════════════════════════════════════════════
+     JEU DE TUILES
+═══════════════════════════════════════════════ -->
+<div class="sec" id="sec-jeu">
+<div class="section-title"><span>🧩</span> משחק הפסיפס · Jeu de tuiles — Reconstituer les phrases</div>
+
+<div class="game-section">
+  <div class="game-header">
+    <div class="game-title">🎮 Remettez les tuiles dans le bon ordre</div>
+    <div class="game-score-bar">
+      <span>Score :</span>
+      <span class="score-num" id="g-score">0 / 0</span>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="g-progress" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="game-instr">Cliquez ou glissez les tuiles hébraïques dans la zone bleue pour reconstituer la phrase. La traduction française vous guide.</div>
+  <div class="sentence-counter" id="g-counter">Phrase 1 / 10</div>
+  <div id="g-container"></div>
+  <div class="game-controls">
+    <button class="btn-game btn-check"  onclick="gCheck()">✔ Vérifier</button>
+    <button class="btn-game btn-reset"  onclick="gReset()">↩ Réinitialiser</button>
+    <button class="btn-game btn-reveal" onclick="gReveal()">💡 Voir la réponse</button>
+    <button class="btn-game btn-next"   onclick="gNext()">➜ Suivant</button>
+  </div>
+  <div class="feedback-msg" id="g-feedback"></div>
+  <div class="correct-answer-box" id="g-answer-box"></div>
+</div>
+
+</div><!-- end sec-jeu -->
+
+</div><!-- end content -->
+<div class="footer">
+  Fiche pédagogique hébreu-français · Niveau B2 · Charte parchemin · Noto Serif Hebrew + Crimson Pro<br>
+  « מערי המסכנות לפרברים של פריז » — parcours étymologique complet du שורש ס.כ.ן
+</div>
+</div><!-- end page -->
+</div><!-- end shell -->
+
+<script>
+/* ══════════════════════════════════════════════
+   AUDIO
+══════════════════════════════════════════════ */
+// Indexed texts for speakPara(idx)
+const PARAS = [
+  /* 0  */ "המסע המופלא של המילה מסכן, מסיפורי התנך ועד לטיקטוק של פרברי פריז. תחזיקו חזק, זה הולך להיות מסע בין-יבשתי של 4000 שנה.",
+  /* 1  */ "הכל מתחיל בטעות אופטית. בתורה כתוב שבני ישראל בנו לפרעה ערי מסכנות. אנחנו, המודרניים, מיד מדמיינים עבדים עם דמעות בעיניים בונים ערי סבל, אבל האמת היא לוגיסטיקה משעממת. המילה מגיעה מהאכדית, שפירושה פשוט מחסן. בני ישראל היו למעשה עובדי מחסן, ואמזון של העת העתיקה, והם הקימו מרכזי הפצה לתבואה.",
+  /* 2  */ "קצת לפני כן בבבל, חוקי חמורבי מדברים על המושכנו. הוא לא היה מסכן במובן המרחם של היום, אלא סוג של אזרח סוג ב, לא אציל אבל גם לא עבד. מישהו שתלוי במערכת המדינתית.",
+  /* 3  */ "איך הפך המנהל, הסוכן, למסכן? השפה התגלגלה.",
+  /* 4  */ "בספר משלי מופיעה הסכין, כלי חיתוך חד וקר. בספר קהלת פתאום מופיע הילד מסכן וחכם. כאן המילה כבר לא קשורה למחסנים, אלא לעוני.",
+  /* 5  */ "בספר בן סירא, כאן זה כבר רשמי. המסכן הוא העני המרוד שעומד מול העשיר. השורש ס.כ.ן עבר הפרטה, מניהול נכסי המלך לתיאור אדם שאין לו נכסים בכלל.",
+  /* 6  */ "כאן נכנס הבלבול ההיסטורי. איך הגענו מלבני בוץ במחסנים לפירמידות בגיזה? יוסף בן מתתיהו, פלביוס, רצה להשוויץ בפני הרומאים ואמר: היהודים בנו פירמידות! זה נשמע הרבה יותר מרשים ממחסן תבואה.",
+  /* 7  */ "גרגוריוס מטור: הצליינים הנוצרים ראו את הפירמידות ואמרו: וואו, אלה בטח הממגורות, המחסנים, של יוסף! אל-טברי: הפרשן המוסלמי קיבע את התפיסה שפרעה בנה מגדלי ענק, פירמידות, כדי להילחם באלוהי משה. התוצאה: סלט היסטורי שבו בני ישראל בנו את מה שנבנה בכלל אלף שנה לפניהם.",
+  /* 8  */ "המילה מסכין הערבית החלה לנדוד צפונה עם הסוחרים. באיטליה: הפכה למשקינו, עלוב, קטן. בספרד: הפכה למזקינו. שם הם לקחו את זה קשה, זה לא רק עני, זה גם אדם נבל וקמצן. בצרפת, הסיבוב הראשון: המילה מסקן נכנסה לשפה הרשמית במאה ה-14 כדי לתאר אדם קטנוני וצר אופק.",
+  /* 9  */ "דילוג מהיר למאה ה-21. המילה חוזרת לצרפת לסיבוב שני, הפעם עם המהגרים מצפון אפריקה. בפרברי פריז, הבנלייה, אם מישהו נפל בשלולית או נפרד מחברה שלו, כולם יצעקו לו: אה, מיסכין!",
+  /* 10 */ "זו סגירת מעגל מטורפת: מילה שהתחילה במחסני אכד, עברה בפירמידות של מצרים, הפכה לעוני אצל חכמינו, נהייתה קמצנות בספרד, וחזרה להיות רחמים, בסטייל, ברחובות פריז ותל אביב. מה שמשאיר אותנו עם המסקנה החותכת, לא בני ישראל בנו את הפירמידות במצרים, אלו כמובן היו החייזרים.",
+  /* 11 */ "שורש זה מגיע מהעולם השמי הקדום, אכדית ואוגריתית, ועוסק בסידור, תועלת והעמדת דברים על מכונם.",
+  /* 12 */ "שורש זה התפתח מאוחר יותר או הגיע ממקורות שמיים אחרים, כמו ערבית, ועוסק בפגיעה פיזית או במצב של חוסר אונים."
+];
+
+let _synth = window.speechSynthesis;
+let _speakAll = false;
+let _allIdx = 0;
+let _currentBtn = null;
+
+function getRate(){ return parseFloat(document.getElementById('speed-select').value); }
+
+function speakText(text, btn){
+  stopAll();
+  if(_currentBtn){ _currentBtn.classList.remove('playing'); _currentBtn.textContent='▶'; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang='he-IL'; u.rate=getRate();
+  if(btn){ btn.classList.add('playing'); btn.textContent='■'; _currentBtn=btn;
+    u.onend=()=>{ btn.classList.remove('playing'); btn.textContent='▶'; _currentBtn=null; };
+  }
+  _synth.speak(u);
+}
+
+function speakPara(idx, btn){
+  stopAll();
+  speakText(PARAS[idx], btn);
+}
+
+function speakAll(){
+  stopAll(); _speakAll=true; _allIdx=0;
+  _nextAll();
+}
+function _nextAll(){
+  if(!_speakAll||_allIdx>=PARAS.length){_speakAll=false;return;}
+  const u=new SpeechSynthesisUtterance(PARAS[_allIdx]);
+  u.lang='he-IL'; u.rate=getRate();
+  u.onend=()=>{ _allIdx++; _nextAll(); };
+  _synth.speak(u);
+}
+function stopAll(){
+  _speakAll=false; _synth.cancel();
+  if(_currentBtn){ _currentBtn.classList.remove('playing'); _currentBtn.textContent='▶'; _currentBtn=null; }
+}
+
+/* ══════════════════════════════════════════════
+   TOGGLE FRENCH
+══════════════════════════════════════════════ */
+let frHidden = false;
+function toggleFrench(){
+  frHidden = !frHidden;
+  // paragraph translations
+  document.querySelectorAll('.para-fr,.quote-fr').forEach(el=>{
+    el.classList.toggle('hidden', frHidden);
+  });
+  // vocab cells
+  document.querySelectorAll('.vocab-fr-cell').forEach(el=>{
+    el.classList.toggle('hidden', frHidden);
+  });
+  // recap table
+  document.querySelectorAll('.recap-table td.fr-cell').forEach(el=>{
+    el.classList.toggle('hidden', frHidden);
+  });
+  const btn = document.getElementById('btn-toggle-fr');
+  btn.textContent = frHidden ? '👁 Montrer le français' : '👁 Cacher le français';
+}
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+function setActive(el){
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ══════════════════════════════════════════════
+   JEU DE TUILES — phrases vérifiées mot à mot
+   (extraites exactement du texte source)
+══════════════════════════════════════════════ */
+const SENTENCES = [
+  {
+    fr: "Tout commence par une erreur optique.",
+    he: ["הכל","מתחיל","בטעות","אופטית"],
+    audio: "הכל מתחיל בטעות אופטית."
+  },
+  {
+    fr: "Comment le gestionnaire (l'agent) est-il devenu un pauvre ?",
+    he: ["איך","הפך","המנהל","למסכן"],
+    audio: "איך הפך המנהל למסכן?"
+  },
+  {
+    fr: "La langue a évolué.",
+    he: ["השפה","התגלגלה"],
+    audio: "השפה התגלגלה."
+  },
+  {
+    fr: "Les fils d'Israël ont construit des centres de distribution pour les céréales.",
+    he: ["הם","הקימו","מרכזי","הפצה","לתבואה"],
+    audio: "הם הקימו מרכזי הפצה לתבואה."
+  },
+  {
+    fr: "Il n'était pas noble, mais pas non plus esclave.",
+    he: ["לא","אציל","אבל","גם","לא","עבד"],
+    audio: "לא אציל אבל גם לא עבד."
+  },
+  {
+    fr: "Il voulait se vanter devant les Romains.",
+    he: ["הוא","רצה","להשוויץ","בפני","הרומאים"],
+    audio: "הוא רצה להשוויץ בפני הרומאים."
+  },
+  {
+    fr: "C'est une boucle bouclée délirante.",
+    he: ["זו","סגירת","מעגל","מטורפת"],
+    audio: "זו סגירת מעגל מטורפת."
+  },
+  {
+    fr: "Le mot a commencé à migrer vers le nord avec les marchands.",
+    he: ["המילה","החלה","לנדוד","צפונה","עם","הסוחרים"],
+    audio: "המילה החלה לנדוד צפונה עם הסוחרים."
+  },
+  {
+    fr: "Le commentateur musulman a figé la conception.",
+    he: ["הפרשן","המוסלמי","קיבע","את","התפיסה"],
+    audio: "הפרשן המוסלמי קיבע את התפיסה."
+  },
+  {
+    fr: "Le résultat : une salade historique.",
+    he: ["התוצאה","סלט","היסטורי"],
+    audio: "התוצאה: סלט היסטורי."
+  }
+];
+
+let gIdx=0, gCorrect=0, gAttempts=0, gChecked=false;
+
+function gShuffle(a){
+  const b=[...a];
+  for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+  return b;
+}
+
+function gRender(){
+  gChecked=false;
+  const s=SENTENCES[gIdx];
+  // guarantee pool is different from correct order
+  let pool;
+  do { pool=gShuffle(s.he); }
+  while(s.he.length>1 && pool.join()==s.he.join());
+
+  document.getElementById('g-counter').textContent=`Phrase ${gIdx+1} / ${SENTENCES.length}`;
+  document.getElementById('g-feedback').textContent='';
+  document.getElementById('g-feedback').className='feedback-msg';
+  document.getElementById('g-answer-box').style.display='none';
+
+  document.getElementById('g-container').innerHTML=`
+    <div class="game-fr-box">${s.fr}</div>
+    <div class="drop-zone" id="g-dz"></div>
+    <div class="tiles-pool" id="g-pool">
+      ${pool.map((w,i)=>`<div class="tile" id="gt${i}" draggable="true" data-word="${w}" ondragstart="gDragStart(event)" onclick="gClickTile(this)">${w}</div>`).join('')}
+    </div>
+  `;
+  gSetupDrop();
+  gUpdateScore();
+}
+
+function gSetupDrop(){
+  const dz=document.getElementById('g-dz');
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+  dz.addEventListener('drop',e=>{
+    e.preventDefault();dz.classList.remove('over');
+    const id=e.dataTransfer.getData('text/plain');
+    const tile=document.getElementById(id);
+    if(tile&&!tile.classList.contains('placed')) gMoveTile(tile);
+  });
+}
+function gDragStart(e){ e.dataTransfer.setData('text/plain',e.target.id); }
+
+function gClickTile(tile){
+  if(gChecked) return;
+  const pool=document.getElementById('g-pool');
+  const dz=document.getElementById('g-dz');
+  if(tile.parentElement===pool){
+    gMoveTile(tile);
+  } else {
+    // return clone's original tile to pool
+    const orig=document.getElementById(tile.id.replace('gd-',''));
+    if(orig) orig.classList.remove('placed');
+    tile.remove();
+  }
+}
+
+function gMoveTile(tile){
+  if(gChecked) return;
+  const dz=document.getElementById('g-dz');
+  tile.classList.add('placed');
+  const clone=tile.cloneNode(true);
+  clone.id='gd-'+tile.id;
+  clone.setAttribute('draggable','false');
+  clone.onclick=()=>gClickTile(clone);
+  dz.appendChild(clone);
+}
+
+function gCheck(){
+  if(gChecked) return;
+  const s=SENTENCES[gIdx];
+  const dz=document.getElementById('g-dz');
+  const placed=[...dz.querySelectorAll('.tile')].map(t=>t.dataset.word);
+  if(placed.length===0){ gFeedback('Placez des tuiles dans la zone bleue d\'abord !','err'); return; }
+  gAttempts++;
+  gChecked=true;
+  const ok = placed.length===s.he.length && placed.every((w,i)=>w===s.he[i]);
+  dz.classList.remove('correct','wrong');
+  if(ok){
+    gCorrect++;
+    dz.classList.add('correct');
+    gFeedback('✔ Parfait ! Phrase correcte.','ok');
+    speakText(s.audio, null);
+  } else {
+    dz.classList.add('wrong');
+    gFeedback('✗ Pas tout à fait — voir la réponse ou réessayez.','err');
+  }
+  gUpdateScore();
+}
+
+function gReveal(){
+  const s=SENTENCES[gIdx];
+  const box=document.getElementById('g-answer-box');
+  box.textContent='✔ ' + s.he.join(' ');
+  box.style.display='block';
+  speakText(s.audio, null);
+}
+
+function gReset(){
+  gChecked=false;
+  const dz=document.getElementById('g-dz');
+  const pool=document.getElementById('g-pool');
+  [...dz.querySelectorAll('.tile')].forEach(c=>{
+    const orig=document.getElementById(c.id.replace('gd-',''));
+    if(orig) orig.classList.remove('placed');
+    c.remove();
+  });
+  dz.classList.remove('correct','wrong');
+  document.getElementById('g-feedback').textContent='';
+  document.getElementById('g-answer-box').style.display='none';
+}
+
+function gNext(){
+  gIdx=(gIdx+1)%SENTENCES.length;
+  gRender();
+}
+
+function gFeedback(msg,type){
+  const el=document.getElementById('g-feedback');
+  el.textContent=msg; el.className='feedback-msg '+type;
+}
+
+function gUpdateScore(){
+  document.getElementById('g-score').textContent=`${gCorrect} / ${gAttempts}`;
+  const pct = SENTENCES.length>0 ? (gCorrect/SENTENCES.length*100) : 0;
+  document.getElementById('g-progress').style.width=Math.min(pct,100)+'%';
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE DRAWER
+══════════════════════════════════════════════ */
+function openDrawer(){
+  const d=document.getElementById('mob-drawer');
+  const o=document.getElementById('nav-overlay');
+  d.classList.add('open'); o.classList.add('open');
+  document.getElementById('ham-btn').textContent='✕';
+}
+function closeDrawer(){
+  const d=document.getElementById('mob-drawer');
+  const o=document.getElementById('nav-overlay');
+  d.classList.remove('open'); o.classList.remove('open');
+  document.getElementById('ham-btn').textContent='☰';
+}
+// Close drawer on swipe down
+(function(){
+  let sy=0;
+  const dr=document.getElementById('mob-drawer');
+  dr.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;},{passive:true});
+  dr.addEventListener('touchend',e=>{
+    if(e.changedTouches[0].clientY - sy > 60) closeDrawer();
+  },{passive:true});
+})();
+
+// Init
+gRender();
+</script>
+</body>
+</html>

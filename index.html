@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📜 Fiches Pédagogiques Hébreu-Français · B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fiches Hébreu">
+<meta name="theme-color" content="#8b3a0f">
+<style>
+:root{
+  --parch:#f5ecd7;
+  --parch2:#ede0c4;
+  --parch3:#e2d2b0;
+  --ink:#2c1f0e;
+  --ink2:#4a3420;
+  --accent:#8b3a0f;
+  --accent2:#5a6e2c;
+  --gold:#c9960c;
+  --highlight:#ffe066;
+  --shadow:rgba(44,31,14,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background:#c9b89a;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0,rgba(0,0,0,.03) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0,rgba(0,0,0,.03) 1px,transparent 1px,transparent 60px);
+  font-family:'Crimson Pro',serif;
+  color:var(--ink);
+  min-height:100vh;
+  padding:2rem 1rem 4rem;
+}
+
+/* ── WRAPPER ── */
+.wrapper{
+  max-width:780px;
+  margin:0 auto;
+}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--parch2);
+  border-radius:8px 8px 0 0;
+  border:1.5px solid var(--parch3);
+  border-bottom:3px double var(--accent);
+  padding:2rem 2.5rem 1.5rem;
+  text-align:center;
+  box-shadow:0 4px 20px var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.site-header::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.ornament{
+  color:var(--gold);font-size:1.3rem;letter-spacing:8px;
+  display:block;margin-bottom:.5rem;position:relative;
+}
+.site-title{
+  font-family:'Noto Serif Hebrew',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--accent);line-height:1.25;
+  position:relative;
+}
+.site-subtitle{
+  font-size:1.05rem;font-style:italic;color:var(--ink2);
+  margin-top:.4rem;position:relative;line-height:1.6;
+}
+.badges{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
+  margin-top:.9rem;position:relative;
+}
+.badge{
+  background:var(--accent);color:#fff;
+  font-size:.75rem;font-weight:600;
+  padding:.2rem .75rem;border-radius:20px;letter-spacing:.5px;
+}
+.badge.green{background:var(--accent2);}
+.badge.gold{background:var(--gold);color:var(--ink);}
+
+/* ── FEATURES STRIP ── */
+.features{
+  background:var(--parch);
+  border-left:1.5px solid var(--parch3);
+  border-right:1.5px solid var(--parch3);
+  padding:.9rem 2rem;
+  display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;
+  justify-content:center;
+  border-bottom:1px solid var(--parch3);
+}
+.feat{
+  font-size:.88rem;color:var(--ink2);
+  display:flex;align-items:center;gap:.3rem;
+  white-space:nowrap;
+}
+.feat-ico{font-size:1rem;}
+
+/* ── CARDS GRID ── */
+.cards{
+  background:var(--parch);
+  border:1.5px solid var(--parch3);
+  border-top:none;
+  border-radius:0 0 8px 8px;
+  padding:2rem 1.5rem 2.5rem;
+  box-shadow:0 6px 24px var(--shadow);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+}
+
+/* ── CARD ── */
+.card{
+  background:var(--parch2);
+  border:1.5px solid var(--parch3);
+  border-radius:8px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .18s,box-shadow .18s;
+  box-shadow:0 2px 8px var(--shadow);
+  text-decoration:none;
+  color:inherit;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 28px var(--shadow);
+}
+.card:active{transform:translateY(-1px);}
+
+.card-banner{
+  background:var(--accent);
+  padding:.8rem 1.1rem .6rem;
+  text-align:center;
+  position:relative;
+}
+.card-banner.green{background:var(--accent2);}
+.card-he{
+  font-family:'Noto Serif Hebrew',serif;
+  font-size:1.5rem;font-weight:700;
+  color:#fff;line-height:1.3;
+  direction:rtl;
+}
+.card-he-sub{
+  font-family:'Noto Serif Hebrew',serif;
+  font-size:.85rem;color:rgba(255,255,255,.8);
+  direction:rtl;margin-top:.1rem;
+}
+.card-body{
+  padding:1rem 1.1rem 1.2rem;
+  flex:1;display:flex;flex-direction:column;gap:.7rem;
+}
+.card-title{
+  font-size:1rem;font-weight:700;color:var(--accent);
+  line-height:1.3;
+}
+.card-title.green{color:var(--accent2);}
+.card-desc{
+  font-size:.88rem;font-style:italic;color:var(--ink2);
+  line-height:1.6;
+}
+.card-tags{
+  display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;
+}
+.tag{
+  font-size:.72rem;font-weight:600;
+  border:1px solid var(--parch3);
+  border-radius:10px;padding:.1rem .5rem;
+  color:var(--ink2);background:var(--parch);
+  white-space:nowrap;
+}
+.card-cta{
+  display:block;
+  margin:0 1.1rem 1.1rem;
+  background:var(--accent);color:#fff;
+  border:none;border-radius:20px;
+  padding:.45rem 0;text-align:center;
+  font-family:'Crimson Pro',serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;text-decoration:none;
+  transition:background .18s,transform .1s;
+}
+.card-cta.green{background:var(--accent2);}
+.card-cta:hover{background:var(--gold);color:var(--ink);transform:scale(1.02);}
+.card-cta:active{transform:scale(.97);}
+
+/* ── FOOTER ── */
+.site-footer{
+  text-align:center;
+  font-size:.8rem;font-style:italic;color:var(--ink2);
+  margin-top:1.5rem;
+  padding:.5rem;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:580px){
+  body{padding:1rem .4rem 3rem;}
+  .site-header{padding:1.4rem 1.2rem 1.1rem;border-radius:6px 6px 0 0;}
+  .site-title{font-size:1.5rem;}
+  .site-subtitle{font-size:.9rem;}
+  .features{padding:.7rem 1rem;gap:.4rem 1rem;}
+  .feat{font-size:.8rem;}
+  .cards{grid-template-columns:1fr;padding:1.2rem 1rem 1.5rem;gap:1.2rem;}
+  .card-he{font-size:1.3rem;}
+  .card-title{font-size:.95rem;}
+  .card-desc{font-size:.83rem;}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<!-- ── HEADER ── -->
+<div class="site-header">
+  <span class="ornament">❧ ✦ ❧</span>
+  <div class="site-title">📜 Fiches Pédagogiques Hébreu-Français</div>
+  <div class="site-subtitle">
+    Apprentissage de l'hébreu moderne · Niveau B2 · Approche Montessori<br>
+    Charte parchemin · Sans nikoud · Mots de vocabulaire surlignés
+  </div>
+  <div class="badges">
+    <span class="badge">B2</span>
+    <span class="badge green">Responsive</span>
+    <span class="badge gold">📱 iPad &amp; iPhone</span>
+    <span class="badge">🔊 Audio TTS he-IL</span>
+    <span class="badge green">🧩 Jeu de tuiles</span>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<div class="features">
+  <span class="feat"><span class="feat-ico">🔊</span> Audio hébreu (he-IL)</span>
+  <span class="feat"><span class="feat-ico">👁</span> Cacher le français</span>
+  <span class="feat"><span class="feat-ico">🧩</span> Jeu de tuiles interactif</span>
+  <span class="feat"><span class="feat-ico">📚</span> Vocabulaire par catégories</span>
+  <span class="feat"><span class="feat-ico">⚖️</span> Tableaux comparatifs</span>
+  <span class="feat"><span class="feat-ico">🗂</span> Navigation par menu</span>
+</div>
+
+<!-- ── CARDS ── -->
+<div class="cards">
+
+  <!-- CARD 1 — MASKEN -->
+  <a class="card" href="fiche_masken_v2.html">
+    <div class="card-banner">
+      <div class="card-he">מסכן · מסכנות</div>
+      <div class="card-he-sub">שורש ס.כ.ן</div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">Voyage étymologique du mot « pauvre »</div>
+      <div class="card-desc">
+        Des entrepôts akkadiens de Pharaon jusqu'au slang des banlieues parisiennes — 4 000 ans d'histoire en un seul mot.
+      </div>
+      <div class="card-tags">
+        <span class="tag">📜 Texte intégral</span>
+        <span class="tag">🔬 Synthèse שורש</span>
+        <span class="tag">🗺️ Récap. étymologique</span>
+        <span class="tag">12 verbes · 18 noms</span>
+        <span class="tag">10 phrases jeu</span>
+      </div>
+    </div>
+    <span class="card-cta">Ouvrir la fiche →</span>
+  </a>
+
+  <!-- CARD 2 — NOWRUZ -->
+  <a class="card" href="fiche_nowruz.html">
+    <div class="card-banner green">
+      <div class="card-he">נורוז · ליל הסדר</div>
+      <div class="card-he-sub">פסח · זורואסטריות</div>
+    </div>
+    <div class="card-body">
+      <div class="card-title green">Comment nous avons emprunté le Seder à l'Iran</div>
+      <div class="card-desc">
+        Nowruz, le Nouvel An zoroastrien, et ses ressemblances frappantes avec la nuit du Seder — נתי גבאי, 23.03.26.
+      </div>
+      <div class="card-tags">
+        <span class="tag">📜 Texte intégral</span>
+        <span class="tag">⚖️ Comparatif Nowruz/Pessah</span>
+        <span class="tag">12 verbes · 14 noms</span>
+        <span class="tag">10 phrases jeu</span>
+      </div>
+    </div>
+    <span class="card-cta green">Ouvrir la fiche →</span>
+  </a>
+
+</div><!-- end cards -->
+
+<div class="site-footer">
+  Fiches autonomes HTML · Noto Serif Hebrew + Crimson Pro · Audio Web Speech API<br>
+  Sur iPad/iPhone : Safari → Partager → « Sur l'écran d'accueil »
+</div>
+
+</div><!-- end wrapper -->
+</body>
+</html>
